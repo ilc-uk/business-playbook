@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roaming Roast by ILC · planning tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --logo-url: url("data:image/png;base64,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"); }
+:root {
+  --bg: #F3F6F7; --panel: #FFFFFF; --ink: #10303A; --muted: #587079; --line: #DCE5E8; --soft: #EEF4F5;
+  --brand: #164350; --brand-ink: #FFFFFF; --gold: #E8CE79; --gold-soft: #FBF3DA; --gold-deep: #8F6A10;
+  --open: #164350; --open-soft: #E3EEF1; --closed: #D3DFE3; --closed-ink: #8DA1A8;
+  --gain: #1F7A5C; --gain-soft: #E1F2EA; --loss: #C2412D; --loss-soft: #FBE7E3;
+  --in1: #164350; --in2: #7FA7B2; --out1: #C2412D; --out2: #E79A8B; --out3: #F3CBC2;
+  --focus: #1D6FB8; --shadow: 0 1px 2px rgba(16,48,58,.05), 0 4px 16px rgba(16,48,58,.04);
+  --logo-ink: #164350; --bar-bg: rgba(255,255,255,.92);
+  color-scheme: light; box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1F25; --panel: #102C35; --ink: #E7F0F2; --muted: #9DB3BA; --line: #22434E; --soft: #143742;
+    --brand: #E8CE79; --brand-ink: #10262D; --gold: #E8CE79; --gold-soft: #3A3420; --gold-deep: #E8CE79;
+    --open: #E8CE79; --open-soft: #2B3A2E; --closed: #2C4C57; --closed-ink: #7F98A0;
+    --gain: #5CC9A2; --gain-soft: #163A30; --loss: #F08470; --loss-soft: #43231E;
+    --in1: #5CC9A2; --in2: #2F7E68; --out1: #F08470; --out2: #B9584A; --out3: #7C3A31;
+    --focus: #8DBDF0; --shadow: none; --logo-ink: #FFFFFF; --bar-bg: rgba(11,31,37,.92); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1F25; --panel: #102C35; --ink: #E7F0F2; --muted: #9DB3BA; --line: #22434E; --soft: #143742;
+  --brand: #E8CE79; --brand-ink: #10262D; --gold: #E8CE79; --gold-soft: #3A3420; --gold-deep: #E8CE79;
+  --open: #E8CE79; --open-soft: #2B3A2E; --closed: #2C4C57; --closed-ink: #7F98A0;
+  --gain: #5CC9A2; --gain-soft: #163A30; --loss: #F08470; --loss-soft: #43231E;
+  --in1: #5CC9A2; --in2: #2F7E68; --out1: #F08470; --out2: #B9584A; --out3: #7C3A31;
+  --focus: #8DBDF0; --shadow: none; --logo-ink: #FFFFFF; --bar-bg: rgba(11,31,37,.92); color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px)); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15.5px/1.55 "Montserrat", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1, "lnum" 1; }
+h1, h2, h3 { font-family: "Montserrat", "Helvetica Neue", Arial, sans-serif; margin: 0; color: var(--ink); letter-spacing: -0.015em; }
+h1 { font-size: clamp(1.55rem, 2.6vw, 2.05rem); line-height: 1.15; font-weight: 700; }
+h2 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; }
+button, select, input { font: inherit; color: inherit; }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible, tr:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bar-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+/* ---------- app bar ---------- */
+.appbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bar-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.appbar-in { max-width: 1240px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); flex: none; }
+.logo .mark { display: block; width: 164px; height: 28px; background: var(--logo-ink); -webkit-mask: var(--logo-url) no-repeat left center / contain; mask: var(--logo-url) no-repeat left center / contain; }
+.logo .app-name { font-weight: 600; font-size: .82rem; color: var(--muted); padding-left: 12px; border-left: 1px solid var(--line); white-space: nowrap; }
+.appbar nav { display: flex; flex-wrap: wrap; gap: 2px 2px; order: 3; flex: 1 1 100%; min-width: 0; margin: 0 -11px; }
+.appbar nav::-webkit-scrollbar { display: none; }
+.appbar nav a { display: flex; align-items: center; gap: 7px; padding: 9px 11px; border-radius: 9px; text-decoration: none; color: var(--muted); font-weight: 600; font-size: .86rem; white-space: nowrap; }
+.appbar nav a .ico { width: 17px; height: 17px; flex: none; }
+.appbar nav a:hover { color: var(--ink); background: var(--soft); }
+.appbar nav a[aria-current="page"] { color: var(--brand-ink); background: var(--brand); }
+.ol-wrap { display: flex; align-items: center; gap: 8px; flex: none; }
+.ol-wrap > span { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.seg.ol { display: inline-flex; gap: 2px; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+.seg.ol button { border: 0; border-radius: 7px; background: transparent; color: var(--muted); padding: 6px 10px; min-height: 32px; font-weight: 600; font-size: .8rem; cursor: pointer; }
+.seg.ol button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(16,48,58,.12); }
+.ol-wrap { margin-left: auto; }
+@media (max-width: 1100px) { .appbar { position: static; } .result { position: static !important; } html { scroll-padding-top: env(safe-area-inset-top, 0px); } }
+.appbar-in { padding-bottom: 6px; }
+@media (max-width: 900px) { .appbar nav a .ico { display: none; } .appbar nav a { padding: 7px 10px; font-size: .82rem; } }
+@container page (max-width: 700px) { #d-table th:nth-child(2), #d-table td:nth-child(2) { display: none; } }
+@media (max-width: 560px) { .logo .app-name { display: none; } .ol-wrap > span { display: none; } .appbar-in { padding: 8px 14px 4px; } }
+
+/* ---------- page ---------- */
+.content { container-type: inline-size; container-name: page; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 26px 24px 56px; }
+@media (max-width: 560px) { .wrap { padding: 18px 14px 44px; } }
+[data-view][hidden] { display: none !important; }
+.view-head, .intro { display: grid; gap: 6px; margin-bottom: 18px; }
+.view-head p, .intro p { color: var(--muted); max-width: 72ch; }
+.vh-title { display: flex; align-items: center; gap: 12px; }
+.vh-ico, .tile-ico { display: grid; place-items: center; border-radius: 12px; background: var(--gold-soft); color: var(--brand); flex: none; }
+.vh-ico { width: 42px; height: 42px; } .vh-ico .ico { width: 22px; height: 22px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; box-shadow: var(--shadow); }
+footer { margin-top: 28px; color: var(--muted); font-size: .8rem; }
+.muted { color: var(--muted); font-size: .88rem; }
+.ctx { font-size: .82rem; color: var(--muted); font-weight: 600; }
+
+/* ---------- home ---------- */
+.hero-band { position: relative; overflow: hidden; border-radius: 18px; background: #164350; color: #FFFFFF; padding: clamp(24px, 4vw, 44px); margin-bottom: 20px; isolation: isolate; }
+.hero-band .ribbon { position: absolute; right: -60px; top: -40px; width: min(520px, 70%); height: auto; z-index: -1; opacity: .95; }
+.hero-band h1 { color: #FFFFFF; font-size: clamp(1.8rem, 3.6vw, 2.7rem); font-weight: 800; max-width: 20ch; letter-spacing: -0.02em; }
+.hero-band p { color: #D5E4E8; max-width: 60ch; margin-top: 10px; font-size: 1rem; }
+.hero-band .eyebrow-logo { display: block; width: 190px; height: 32px; background: #FFFFFF; -webkit-mask: var(--logo-url) no-repeat left center / contain; mask: var(--logo-url) no-repeat left center / contain; margin-bottom: 22px; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 26px; max-width: 900px; }
+@container page (max-width: 700px) { .kpis { grid-template-columns: 1fr; } }
+.kpi { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 14px 16px; }
+.kpi b { display: block; font-size: 1.75rem; font-weight: 800; color: #FFFFFF; }
+.kpi span { color: #C9DADF; font-size: .85rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.card { display: grid; gap: 6px; align-content: start; text-decoration: none; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
+.card:hover { border-color: var(--brand); transform: translateY(-2px); }
+.card b { font-size: 1.05rem; font-weight: 700; }
+.card span:not(.tile-ico) { color: var(--muted); font-size: .9rem; }
+.card .go { margin-top: 8px; font-size: .84rem; font-weight: 700; color: var(--gold-deep); }
+.tile-ico { width: 46px; height: 46px; margin-bottom: 6px; } .tile-ico .ico { width: 24px; height: 24px; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+
+/* ---------- shared controls ---------- */
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 7px 14px; min-height: 38px; cursor: pointer; font-weight: 600; font-size: .86rem; color: var(--ink); }
+.seg button:hover { border-color: var(--brand); }
+.seg button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.tabs { display: grid; gap: 12px; margin-bottom: 16px; }
+.tabrow { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 10px; }
+@container page (max-width: 640px) { .tabrow { grid-template-columns: 1fr; gap: 6px; } }
+.tabrow > span { font-weight: 700; font-size: .86rem; }
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 8px 14px; min-height: 40px; cursor: pointer; font-weight: 600; color: var(--ink); }
+.btn:hover { border-color: var(--brand); }
+.two, .main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.main { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+@container page (max-width: 940px) { .two, .main { grid-template-columns: minmax(0, 1fr); } .result { position: static !important; } }
+.form { display: grid; gap: 14px; align-content: start; }
+.field { display: grid; gap: 5px; min-width: 0; }
+.field > span { font-size: .82rem; font-weight: 600; color: var(--muted); }
+.field input[type="number"], .field select, .adv select, .adv input { width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--panel); border-radius: 9px; padding: 8px 10px; min-height: 42px; color: var(--ink); }
+.slide { display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 10px; align-items: center; }
+.slide input[type="range"] { width: 100%; accent-color: var(--brand); }
+.check { display: flex; gap: 8px; align-items: center; font-size: .9rem; min-width: 0; }
+.check input { width: 18px; height: 18px; accent-color: var(--brand); flex: none; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.out-big { font-size: clamp(2.1rem, 4.4vw, 2.9rem); font-weight: 800; line-height: 1.05; margin: 6px 0; letter-spacing: -0.02em; }
+.out-big.g { color: var(--gain); } .out-big.l { color: var(--loss); }
+.lines { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px 14px; margin: 14px 0 0; font-size: .9rem; }
+.lines dt { color: var(--muted); min-width: 0; } .lines dd { margin: 0; text-align: right; font-weight: 600; }
+.lines .sep { grid-column: 1 / -1; border-top: 1px solid var(--line); margin: 2px 0; }
+.lines .st dt, .lines .st dd { color: var(--ink); font-weight: 700; }
+.flag { margin-top: 8px; padding: 10px 12px; border-radius: 10px; font-size: .86rem; }
+.flag.bad { background: var(--loss-soft); } .flag.warn { background: var(--gold-soft); } .flag.info, .flag.ok { background: var(--soft); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.badge { font-weight: 700; font-size: .8rem; border-radius: 999px; padding: 5px 12px; }
+.badge.g { background: var(--gain-soft); color: var(--gain); } .badge.l { background: var(--loss-soft); color: var(--loss); }
+table.data { width: 100%; border-collapse: collapse; font-size: .86rem; margin-top: 12px; }
+.data th, .data td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.data th:first-child, .data td:first-child { text-align: left; white-space: normal; min-width: 160px; }
+.data th { color: var(--muted); font-weight: 600; font-size: .8rem; }
+.data tr.st td { font-weight: 700; }
+.data tr.sel td { background: var(--gold-soft); }
+.data tr.click { cursor: pointer; } .data tr.click:hover td { background: var(--soft); }
+.ybars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: end; height: 190px; margin-top: 14px; padding-top: 22px; }
+.ybar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 5px; min-width: 0; }
+.ybar .v { font-weight: 700; font-size: .85rem; }
+.ybar .b { width: min(64%, 120px); border-radius: 8px 8px 3px 3px; background: var(--brand); min-height: 2px; }
+.ybar .b.neg { background: var(--loss); }
+.ybar .lab { font-size: .78rem; color: var(--muted); }
+.rules { display: grid; gap: 12px; margin: 4px 0; padding-left: 1.1em; }
+.rules li { max-width: 78ch; }
+.sentence { font-size: .95rem; }
+
+/* ---------- selling-day planner ---------- */
+.chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; }
+.chart-head .hrs { font-size: 1.2rem; font-weight: 700; }
+.chart-head .hrs small { font-weight: 600; font-size: .85rem; color: var(--muted); margin-left: 6px; }
+.chart-scroll { margin-top: 10px; container-type: inline-size; container-name: chart; }
+.chart-inner { min-width: 0; }
+.bars { position: relative; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); height: 210px; align-items: end; padding: 24px 11px 0; }
+.bcol { height: 100%; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; cursor: pointer; }
+.bcol .n { font-size: .76rem; font-weight: 700; margin-bottom: 3px; color: var(--closed-ink); }
+.bcol.on .n { color: var(--ink); }
+.bcol .b { width: 72%; border-radius: 5px 5px 2px 2px; background: var(--closed); }
+.bcol.on .b { background: var(--open); }
+.bline { position: absolute; left: 11px; right: 11px; border-top: 2px dashed var(--loss); pointer-events: none; }
+.bline span { position: absolute; right: 0; top: -21px; font-size: .72rem; font-weight: 700; color: var(--loss); background: var(--panel); padding: 0 4px; white-space: nowrap; }
+.range { position: relative; height: 34px; margin-top: 8px; }
+.range .track { position: absolute; left: 11px; right: 11px; top: 15px; height: 4px; border-radius: 4px; background: var(--closed); }
+.range .sel { position: absolute; top: 15px; height: 4px; border-radius: 4px; background: var(--open); }
+.range input { position: absolute; inset: 0; width: 100%; margin: 0; background: transparent; pointer-events: none; -webkit-appearance: none; appearance: none; height: 34px; }
+.range input::-webkit-slider-runnable-track { background: transparent; height: 34px; }
+.range input::-moz-range-track { background: transparent; height: 34px; }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; pointer-events: auto; width: 22px; height: 22px; margin-top: 6px; border-radius: 50%; background: var(--panel); border: 3px solid var(--open); cursor: grab; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.range input::-moz-range-thumb { pointer-events: auto; width: 16px; height: 16px; border-radius: 50%; background: var(--panel); border: 3px solid var(--open); cursor: grab; }
+.xl { position: relative; height: 18px; margin-top: 2px; }
+.xl span { position: absolute; top: 0; transform: translateX(-50%); font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.xl span.on { color: var(--ink); font-weight: 700; }
+@container chart (max-width: 560px) { .xl span:nth-child(even):not(.on) { display: none; } .bcol .n { font-size: .66rem; } .bline span { font-size: .66rem; } }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chip { border: 1px dashed var(--line); background: transparent; border-radius: 999px; padding: 5px 12px; min-height: 34px; cursor: pointer; font-size: .82rem; font-weight: 600; color: var(--muted); }
+.chip:hover { border-color: var(--brand); color: var(--ink); }
+.key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: .78rem; color: var(--muted); }
+.key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.key .dash { width: 16px; height: 0; border-top: 2px dashed var(--loss); border-radius: 0; vertical-align: 3px; }
+.insight { margin-top: 10px; font-size: .88rem; padding: 10px 12px; border-radius: 10px; background: var(--soft); }
+.result { position: sticky; top: calc(84px + env(safe-area-inset-top, 0px)); }
+.bigrow { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 4px; }
+.big { font-size: clamp(2.3rem, 4.6vw, 3.1rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.big.g { color: var(--gain); } .big.l { color: var(--loss); }
+.delta { font-size: .8rem; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
+.delta.g { background: var(--gain-soft); color: var(--gain); } .delta.l { background: var(--loss-soft); color: var(--loss); } .delta.z { background: var(--soft); color: var(--muted); }
+.money { margin-top: 14px; display: grid; gap: 10px; }
+.mrow .top { display: flex; justify-content: space-between; font-size: .84rem; font-weight: 700; margin-bottom: 4px; }
+.track2 { display: flex; height: 16px; border-radius: 5px; overflow: hidden; background: var(--soft); }
+.track2 i { display: block; height: 100%; }
+.mkey { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: .74rem; color: var(--muted); margin-top: 4px; }
+.mkey i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); gap: 8px; margin-top: 14px; }
+.fact { background: var(--soft); border-radius: 10px; padding: 9px 11px; min-width: 0; }
+.fact b { display: block; font-size: 1.1rem; font-weight: 800; overflow-wrap: anywhere; }
+.fact span { font-size: .74rem; color: var(--muted); }
+.be { margin-top: 10px; font-size: .86rem; padding: 10px 12px; border-radius: 10px; }
+.be.g { background: var(--gain-soft); } .be.l { background: var(--loss-soft); }
+.tries { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 6px; margin-top: 12px; }
+.try { text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 8px 10px; cursor: pointer; display: grid; gap: 1px; min-width: 0; color: var(--ink); }
+.try:hover:not([disabled]) { border-color: var(--brand); }
+.try[disabled] { opacity: .4; cursor: not-allowed; }
+.try .t { font-size: .8rem; font-weight: 600; } .try .d { font-size: .8rem; font-weight: 700; }
+.try.wide { grid-column: 1 / -1; background: var(--gold-soft); border-color: var(--gold); }
+.d.g { color: var(--gain); } .d.l { color: var(--loss); } .d.z { color: var(--muted); }
+.best { margin-top: 16px; }
+.best-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
+.best-head p { color: var(--muted); font-size: .88rem; max-width: 60ch; }
+.lenrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lenrow > span { font-weight: 700; font-size: .84rem; }
+.tblwrap { overflow-x: auto; }
+table.matrix { width: 100%; border-collapse: separate; border-spacing: 6px; min-width: 720px; }
+.matrix th { font-size: .78rem; color: var(--muted); font-weight: 700; text-align: left; padding: 2px 4px; }
+.matrix th.day { width: 110px; color: var(--ink); font-size: .84rem; }
+.cell { width: 100%; text-align: left; display: grid; gap: 1px; border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 8px 10px; cursor: pointer; color: var(--ink); }
+.cell:hover { border-color: var(--brand); }
+.cell.cur { border: 2px solid var(--gold); background: var(--gold-soft); }
+.cell .w { font-weight: 700; font-size: .86rem; }
+.cell .r { font-size: 1rem; font-weight: 800; }
+.cell .r.g { color: var(--gain); } .cell .r.l { color: var(--loss); }
+.cell .s { font-size: .72rem; color: var(--muted); }
+.notes { margin: 10px 0 0; padding-left: 1.1em; color: var(--muted); font-size: .84rem; display: grid; gap: 4px; }
+details.panel { margin-top: 16px; }
+details > summary { cursor: pointer; font-weight: 700; font-size: 1rem; }
+.adv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px 20px; margin-top: 14px; }
+.adv .grp { display: grid; gap: 8px; min-width: 0; }
+.adv label { display: grid; gap: 3px; font-size: .82rem; color: var(--muted); }
+.method { display: grid; gap: 10px; margin-top: 12px; }
+.method p, .method li { max-width: 76ch; }
+.method a { color: var(--focus); }
+table.plain { border-collapse: collapse; width: 100%; font-size: .82rem; }
+.plain th, .plain td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.plain th { color: var(--muted); font-weight: 600; }
+.plain .rr { text-align: right; }
+@media (prefers-reduced-motion: no-preference) { .bcol .b, .track2 i { transition: height .18s ease, width .18s ease, background-color .18s; } }
+
+.hero-band .ribbon path { stroke: #E8CE79; }
+@container page (max-width: 700px) { .hero-band .ribbon { opacity: .3; } }
+</style>
+</head>
+<body>
+<div class="app">
+<header class="appbar"><div class="appbar-in">
+  <a class="logo" href="#home" aria-label="I Love Coffee planning tools, home"><span class="mark" aria-hidden="true"></span><span class="app-name">Campus cart planner</span></a>
+  <nav aria-label="Tools"><a href="#home"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></a><a href="#year"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7.5 16.5l3-3 2.5 2 3.5-4"/></svg><span>Plan the year</span></a><a href="#quote"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg><span>Quote a booking</span></a><a href="#selling"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Selling days</span></a><a href="#deals"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 20h14"/><path d="M5 8h14"/><path d="M5 8l-2.5 6a3 3 0 0 0 5 0z"/><path d="M19 8l-2.5 6a3 3 0 0 0 5 0z"/></svg><span>Compare deals</span></a><a href="#staff"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.5 14.2a4.5 4.5 0 0 1 5.5 4.3"/></svg><span>Staff and placements</span></a><a href="#startup"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.5 2.5 5 6 4.5 10.5H7.5C7 9.5 8.5 6 12 3.5z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M7.5 14 5 17.5h4M16.5 14l2.5 3.5h-4M10 18.5h4l-.5 2h-3z"/></svg><span>Start-up money</span></a><a href="#guide"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg><span>How it works</span></a></nav>
+  <div class="ol-wrap"><span id="ol-lab">Outlook</span>
+    <div class="seg ol" role="group" aria-labelledby="ol-lab" id="outlook-g"><button type="button" data-ol="worst">Cautious</button><button type="button" data-ol="base">Expected</button><button type="button" data-ol="best">Optimistic</button></div></div>
+</div></header>
+<main class="content"><div class="wrap">
+  <!-- HOME -->
+  <section data-view="home">
+    <div class="hero-band">
+      <svg class="ribbon" viewBox="0 0 520 420" aria-hidden="true"><path d="M150 -30 C 185 150, 320 255, 600 300" stroke-width="66" fill="none" stroke-linecap="round"/><path d="M330 -50 C 355 80, 440 160, 620 180" stroke-width="38" fill="none" stroke-linecap="round" opacity=".45"/></svg>
+      <span class="eyebrow-logo" aria-hidden="true"></span>
+      <h1>Plan the campus coffee cart with confidence</h1>
+      <p>Test bookings, prices, opening hours and deals, and see straight away what each choice earns and how many paid hours it creates for Deaf baristas. Use the outlook switch to see a cautious, expected or optimistic picture.</p>
+      <div class="kpis">
+      <div class="kpi"><b id="h-profit"></b><span id="h-profit-lab">Profit in Year 1</span></div>
+      <div class="kpi"><b id="h-be"></b><span>Booked events a year that cover all fixed costs</span></div>
+      <div class="kpi"><b id="h-fund"></b><span>Money needed to launch</span></div>
+    </div>
+    </div>
+    <div class="cards"><a class="card" href="#year"><span class="tile-ico"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7.5 16.5l3-3 2.5 2 3.5-4"/></svg></span><b>Plan the year</b><span>Set bookings, selling days and workshops, and see three years of profit and Deaf work hours.</span><span class="go">Open</span></a><a class="card" href="#quote"><span class="tile-ico"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg></span><b>Quote a booking</b><span>Price a cart booking or workshop in seconds, with a check that it pays.</span><span class="go">Open</span></a><a class="card" href="#selling"><span class="tile-ico"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><b>Selling days</b><span>Find the best opening hours for each weekday and each way of being paid.</span><span class="go">Open</span></a><a class="card" href="#deals"><span class="tile-ico"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 20h14"/><path d="M5 8h14"/><path d="M5 8l-2.5 6a3 3 0 0 0 5 0z"/><path d="M19 8l-2.5 6a3 3 0 0 0 5 0z"/></svg></span><b>Compare deals</b><span>See which arrangement with a host, sponsor or client pays ILC most.</span><span class="go">Open</span></a><a class="card" href="#staff"><span class="tile-ico"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.5 14.2a4.5 4.5 0 0 1 5.5 4.3"/></svg></span><b>Staff and placements</b><span>The real cost of an hour of work, and what placing a barista earns.</span><span class="go">Open</span></a><a class="card" href="#startup"><span class="tile-ico"><svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.5 2.5 5 6 4.5 10.5H7.5C7 9.5 8.5 6 12 3.5z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M7.5 14 5 17.5h4M16.5 14l2.5 3.5h-4M10 18.5h4l-.5 2h-3z"/></svg></span><b>Start-up money</b><span>What launch costs with each way of getting a cart, and how to fund it.</span><span class="go">Open</span></a></div>
+  </section>
+
+  <!-- PLAN THE YEAR -->
+  <section data-view="year" hidden>
+    <div class="view-head"><div class="vh-title"><span class="vh-ico"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7.5 16.5l3-3 2.5 2 3.5-4"/></svg></span><h1>Plan the year</h1></div><p>Set how much the cart does in Year 1 and how fast it grows. Results follow the financial model, including staff, coffee, travel and fixed costs.</p></div>
+    <div class="two">
+      <div class="panel form" id="y-form"></div>
+      <div class="panel">
+        <span class="ctx">Profit before tax, trading only</span>
+        <div class="ybars" id="y-bars"></div>
+        <div class="badges" id="y-badges"></div>
+        <p class="sentence" id="y-sentence" style="margin-top:10px"></p>
+        <div style="overflow-x:auto"><table class="data" id="y-table"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section data-view="quote" hidden>
+    <div class="view-head"><div class="vh-title"><span class="vh-ico"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg></span><h1>Quote a booking</h1></div><p>Pick what the client is booking. The quote, the price floor (what it costs ILC to deliver) and what ILC keeps update as you go.</p></div>
+    <div class="panel tabs" style="margin-bottom:16px">
+      <div class="tabrow"><span id="qp-lab">Booking</span><div class="seg" id="q-products" role="group" aria-labelledby="qp-lab"></div></div>
+      <div class="tabrow"><span id="qr-lab">Client</span><div class="seg" id="q-rates" role="group" aria-labelledby="qr-lab"></div></div>
+    </div>
+    <div class="two">
+      <div class="panel form" id="q-form"></div>
+      <div class="panel" id="q-out"></div>
+    </div>
+  </section>
+
+  <!-- SELLING DAYS -->
+  <section data-view="selling" hidden>
+<header class="intro">
+    <div class="vh-title"><span class="vh-ico"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><h1>Selling days: when should the cart open?</h1></div>
+    <p>Roaming Roast by ILC at the LSE Library plaza. Pick a day and who pays, drag the opening hours, and the result updates straight away. The table below shows the best hours for every day. Based on people our team counted at the plaza, November–December 2026.</p>
+  </header>
+
+  <section class="panel tabs" aria-label="Day and who pays">
+    <div class="tabrow"><span id="day-lab">Day</span><div class="seg" id="pl-days" role="group" aria-labelledby="day-lab"></div></div>
+    <div class="tabrow"><span id="deal-lab">Who pays</span><div class="seg" id="pl-deals" role="group" aria-labelledby="deal-lab"></div></div>
+  </section>
+
+  <div class="main">
+    <section class="panel" aria-labelledby="hours-title">
+      <div class="chart-head">
+        <h2 id="hours-title" class="hrs"><span id="hrs-text">11am–3pm</span><small id="hrs-len">4 hours</small></h2>
+        <span class="ctx">Drag the two handles under the chart</span>
+      </div>
+      <div class="chart-scroll"><div class="chart-inner">
+        <div class="bars" id="bars" role="img" aria-label="Coffees sold each hour"></div>
+        <div class="range">
+          <div class="track"></div><div class="sel" id="sel"></div>
+          <input type="range" id="r-open" min="8" max="19" step="1" value="11" aria-label="Opening time">
+          <input type="range" id="r-close" min="8" max="19" step="1" value="15" aria-label="Closing time">
+        </div>
+        <div class="xl" id="xl" aria-hidden="true"></div>
+      </div></div>
+      <div class="key"><span><i style="background:var(--open)"></i>Open</span><span><i style="background:var(--closed)"></i>Closed (what it could sell)</span><span><i class="dash"></i>Coffees an hour that pay the two staff</span></div>
+      <div class="chips" id="chips" aria-label="Quick picks"></div>
+      <p class="insight" id="insight" aria-live="polite"></p>
+    </section>
+
+    <section class="panel result" aria-labelledby="res-title" aria-live="polite">
+      <h2 id="res-title" class="ctx" style="font-family:inherit;font-size:.9rem;font-weight:600"></h2>
+      <div class="bigrow"><span class="big" id="big"></span><span class="delta" id="delta" hidden></span></div>
+      <p class="sentence" id="sentence"></p>
+      <div class="money" id="money"></div>
+      <div class="facts" id="facts"></div>
+      <div class="be" id="be"></div>
+      <div class="tries" id="tries"></div>
+    </section>
+  </div>
+
+  <section class="panel best" aria-labelledby="best-title">
+    <div class="best-head">
+      <div><h2 id="best-title">Best hours for every day</h2><p>Each box is the most profitable opening time for that day and payment option. Click a box to see it above.</p></div>
+      <div class="lenrow"><span id="len-lab">Opening length</span><div class="seg" id="lens" role="group" aria-labelledby="len-lab"></div></div>
+    </div>
+    <div class="tblwrap"><table class="matrix"><thead id="mhead"></thead><tbody id="mbody"></tbody></table></div>
+    <ul class="notes" id="notes"></ul>
+  </section>
+
+  <details class="panel">
+    <summary>Change the assumptions</summary>
+    <div class="adv" id="adv"></div>
+    <p style="margin-top:12px"><button type="button" class="btn" id="reset">Back to the outlook’s figures</button></p>
+  </details>
+
+  <details class="panel">
+    <summary>How we worked this out</summary>
+    <div class="method">
+      <p><strong>People passing are real counts.</strong> Our team counted everyone going into the LSE Library, coming out, and walking past the plaza in nine short slots between 26 November and 2 December 2026: 6,666 people in 255 minutes. For a chosen weekday, hours counted that day use that day’s count; other hours use the average day, scaled up or down by how busy that weekday was compared with other days at the same time. Hours nobody counted are filled in (3–6pm) or estimated from the 10am count (8–10am).</p>
+      <p><strong>Weekdays.</strong> Each weekday had only one to three counts, so treat day differences as a guide. Tuesday and Thursday show as an average day because their counts were the only ones taken at those times, so there was nothing to compare them with.</p>
+      <p><strong>How many of them buy is an estimate.</strong> We have no real sales yet, so we used UK coffee benchmarks: about 1 in 100 people walking past, 1 in 50 people leaving the library on a break, and fewer people heading in to study. As a check, about 1 in 18 people passing stopped at our sign during the trial; the expected case assumes roughly one in five of them would buy.</p>
+      <p><strong>Costs</strong> come from our financial model: coffee, milk and cups, card fees and loyalty cards; two staff on the London Living Wage with holiday pay, National Insurance and pension, plus two hours to set up and pack down; and £50 travel. Coffees cost £2.80 with milk or £2.50 black. Money figures exclude VAT.</p>
+      <div style="overflow-x:auto"><table class="plain"><thead><tr><th>Hour</th><th>How we know</th><th class="rr">Going in</th><th class="rr">Coming out</th><th class="rr">Walking past</th><th class="rr">Coffees</th></tr></thead><tbody id="prof"></tbody></table></div>
+      <div style="overflow-x:auto"><table class="plain"><thead><tr><th>Count</th><th>Day</th><th>Date</th><th>Start</th><th class="rr">Minutes</th><th class="rr">Going in</th><th class="rr">Coming out</th><th class="rr">Walking past</th></tr></thead><tbody id="slots"></tbody></table></div>
+      <ul>
+        <li><a href="https://www.coffeeforums.co.uk/threads/footfall-conversion.31884/" target="_blank" rel="noopener">Coffee Forums UK: how many passers-by buy</a></li>
+        <li><a href="https://www.vendingmachinesunlimited.com/business-finance/minimum-foot-traffic-numbers-that-make-vending-locations-profitable/" target="_blank" rel="noopener">Vending Machines Unlimited: conversion of passers-by</a></li>
+        <li><a href="https://qsrmedia.com/indonesian/node/514607144" target="_blank" rel="noopener">QSR Media: when UK coffee shops are busiest</a></li>
+      </ul>
+    </div>
+  </details>
+
+  
+  </section>
+
+  <!-- DEALS -->
+  <section data-view="deals" hidden>
+    <div class="view-head"><div class="vh-title"><span class="vh-ico"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 20h14"/><path d="M5 8h14"/><path d="M5 8l-2.5 6a3 3 0 0 0 5 0z"/><path d="M19 8l-2.5 6a3 3 0 0 0 5 0z"/></svg></span><h1>Compare deals</h1></div><p>Every way the cart can be paid for one day, side by side. Click a row to load it, then change the terms to test a new offer.</p></div>
+    <div class="panel"><div style="overflow-x:auto"><table class="data" id="d-table"></table></div></div>
+    <div class="two" style="margin-top:16px">
+      <div class="panel form" id="d-form"></div>
+      <div class="panel" id="d-out"></div>
+    </div>
+  </section>
+
+  <!-- STAFF -->
+  <section data-view="staff" hidden>
+    <div class="view-head"><div class="vh-title"><span class="vh-ico"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.5 14.2a4.5 4.5 0 0 1 5.5 4.3"/></svg></span><h1>Staff and placements</h1></div><p>What an hour of work really costs once holiday pay, National Insurance and pension are added, and what ILC earns by placing a barista with a host.</p></div>
+    <div class="two">
+      <div class="panel form" id="s-form"></div>
+      <div class="panel" id="s-out"></div>
+    </div>
+    <div class="two" style="margin-top:16px">
+      <div class="panel form" id="p-form"></div>
+      <div class="panel" id="p-out"></div>
+    </div>
+  </section>
+
+  <!-- START-UP -->
+  <section data-view="startup" hidden>
+    <div class="view-head"><div class="vh-title"><span class="vh-ico"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.5 2.5 5 6 4.5 10.5H7.5C7 9.5 8.5 6 12 3.5z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M7.5 14 5 17.5h4M16.5 14l2.5 3.5h-4M10 18.5h4l-.5 2h-3z"/></svg></span><h1>Start-up money</h1></div><p>What it costs to start trading with each way of getting a cart and coffee machine, and the order to raise the money in, cheapest first.</p></div>
+    <div class="two">
+      <div class="panel form" id="u-form"></div>
+      <div class="panel" id="u-out"></div>
+    </div>
+    <div class="panel" style="margin-top:16px"><h2>Where the money can come from (cheapest first)</h2><div style="overflow-x:auto"><table class="data" id="u-sources"></table></div></div>
+  </section>
+
+  <!-- GUIDE -->
+  <section data-view="guide" hidden>
+    <div class="view-head"><div class="vh-title"><span class="vh-ico"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg></span><h1>How it works</h1></div><p>The rules behind the numbers, and where they come from.</p></div>
+    <div class="panel"><ul class="rules">
+      <li><b>Never quote below the price floor.</b> The floor is what a booking costs ILC: staff for set-up, service and pack-down, coffee, milk and cups, travel and any add-on costs.</li>
+      <li><b>Every booking has one Deaf and one hearing team member.</b> Most bookings use a Deaf barista with a paid student helper; large events and brand days use two baristas.</li>
+      <li><b>Everyone is paid at least the London Living Wage</b> (£15.45 an hour), which LSE requires on its sites. A barista costs about £19.81 an hour once holiday pay, National Insurance and pension are added.</li>
+      <li><b>Selling days need a host or sponsor to pay something.</b> On sales alone the cart needs about 25 coffees an hour to pay its two staff, and only the busiest lunchtime hour gets there.</li>
+      <li><b>LSE buying rules:</b> one supplier can be used until total orders pass £8,000; above that LSE asks for three quotes. LSE pays 30 days after the invoice and cannot pay deposits.</li>
+      <li><b>Prices</b> exclude VAT unless marked. Bookings carry 20% VAT; companies can usually reclaim it, student societies usually cannot.</li>
+      <li><b>Where the numbers come from:</b> footfall counted by the LSE team at the LSE Library plaza (Nov–Dec 2026); prices researched from London caterers and coffee carts; costs from suppliers and UK rules. How many passers-by buy, and how many bookings arrive, are estimates until the cart starts trading.</li>
+      <li><b>What moves the answer most:</b> the number of booked events, fixed costs (insurance, storage, kit) and how many workshops sell. Selling-day prices make little difference.</li>
+      <li><b>Updates:</b> when real sales come in, the team updates these tools at the same address.</li>
+    </ul></div>
+  </section>
+
+  <footer>Made by LSE MG4J2 Group 5 for I Love Coffee, December 2026. Figures exclude VAT unless marked.</footer>
+</div></main>
+</div>
+
+<script>
+const DATA = {"slots": [{"id": "F05", "day": "Thursday", "date": "2026-11-26", "start": "10:37", "mins": 30, "inn": 292, "out": 144, "past": 290}, {"id": "F06", "day": "Thursday", "date": "2026-11-26", "start": "13:00", "mins": 30, "inn": 363, "out": 328, "past": 378}, {"id": "F11", "day": "Thursday", "date": "2026-11-26", "start": "18:07", "mins": 30, "inn": 74, "out": 310, "past": 164}, {"id": "F07", "day": "Friday", "date": "2026-11-27", "start": "12:09", "mins": 30, "inn": 223, "out": 192, "past": 178}, {"id": "F02", "day": "Monday", "date": "2026-11-30", "start": "12:04", "mins": 30, "inn": 319, "out": 223, "past": 223}, {"id": "F03", "day": "Monday", "date": "2026-11-30", "start": "14:02", "mins": 30, "inn": 460, "out": 250, "past": 205}, {"id": "F04", "day": "Tuesday", "date": "2026-12-01", "start": "10:52", "mins": 30, "inn": 363, "out": 167, "past": 359}, {"id": "F08", "day": "Wednesday", "date": "2026-12-02", "start": "14:07", "mins": 22, "inn": 112, "out": 128, "past": 301}, {"id": "F09", "day": "Wednesday", "date": "2026-12-02", "start": "14:33", "mins": 23, "inn": 126, "out": 119, "past": 375}], "presets": {"worst": {"cPast": 0.005, "cOut": 0.01, "cIn": 0.0025, "f8": 0.3, "f9": 0.6, "cap1": 50.0, "cap2": 70.0, "cupCost": 1.49, "teamB": 37.121497, "teamA": 39.613363, "transport": 87.0, "setup": 2.5, "fee": 350.0, "termShare": 0.8, "termDisc": 0.1, "minSpend": 600.0, "sponsorPrice": 2.0, "sponsorFee": 250.0, "uplift": 1.5, "commission": 0.2, "rent": 50.0, "utilities": 5.0, "pitch": 0.0, "priceMilk": 2.8, "priceBlack": 2.5, "blackShare": 0.1995, "vat": 0.2, "cardPct": 0.0175, "cardFixed": 0.0, "stamps": 10.0, "redeem": 0.4, "pif": 0.2}, "base": {"cPast": 0.01, "cOut": 0.02, "cIn": 0.0075, "f8": 0.4, "f9": 0.75, "cap1": 60.0, "cap2": 80.0, "cupCost": 0.712232, "teamB": 37.121497, "teamA": 39.613363, "transport": 50.0, "setup": 2.0, "fee": 350.0, "termShare": 0.5, "termDisc": 0.1, "minSpend": 600.0, "sponsorPrice": 2.0, "sponsorFee": 250.0, "uplift": 2.0, "commission": 0.0, "rent": 0.0, "utilities": 0.0, "pitch": 0.0, "priceMilk": 2.8, "priceBlack": 2.5, "blackShare": 0.1995, "vat": 0.2, "cardPct": 0.0169, "cardFixed": 0.0, "stamps": 10.0, "redeem": 0.25, "pif": 0.1}, "best": {"cPast": 0.02, "cOut": 0.035, "cIn": 0.015, "f8": 0.6, "f9": 0.9, "cap1": 70.0, "cap2": 100.0, "cupCost": 0.57032, "teamB": 35.024274, "teamA": 35.418919, "transport": 35.0, "setup": 1.5, "fee": 350.0, "termShare": 0.3, "termDisc": 0.1, "minSpend": 600.0, "sponsorPrice": 2.0, "sponsorFee": 250.0, "uplift": 2.5, "commission": 0.0, "rent": 0.0, "utilities": 0.0, "pitch": 0.0, "priceMilk": 2.8, "priceBlack": 2.5, "blackShare": 0.1995, "vat": 0.2, "cardPct": 0.008, "cardFixed": 0.02, "stamps": 10.0, "redeem": 0.15, "pif": 0.05}}};
+const MODEL = {"IN": {"T01": [450, 450, 450], "T02": [600, 600, 600], "T03": [60, 60, 60], "T04": [2, 2, 2], "T05": [4.5, 4, 3.5], "T06": [650, 650, 650], "T07": [800, 800, 800], "T08": [100, 100, 100], "T09": [2, 2, 2], "T10": [5, 4.5, 4], "T11": [1100, 1100, 1100], "T12": [1250, 1250, 1250], "T13": [200, 200, 200], "T14": [3, 3, 3], "T15": [6.5, 6, 5.5], "T16": [50, 70, 100], "T18": [0.4, 0.5, 0.6], "T19": [0.35, 0.25, 0.15], "T20": [0.4, 0.45, 0.5], "T21": [0.1, 0.15, 0.25], "T22": [0.15, 0.15, 0.1], "T23": ["(b) Barista + helper", "(b) Barista + helper", "(b) Barista + helper"], "T24": ["(a) Two baristas", "(a) Two baristas", "(a) Two baristas"], "T25": [87, 50, 35], "T26": [0.5, 0.5, 0.5], "A01": [175, 175, 175], "A01b": [35, 30, 25], "A02": [0.05, 0.1, 0.15], "A03": [3, 3, 3], "A04": [15, 20, 30], "A05": [0.1, 0.2, 0.3], "A06": [150, 150, 150], "A07": [200, 200, 200], "A08": [2, 1.5, 1.25], "A09": [20, 20, 20], "A10": [0.3, 0.25, 0.15], "A11": [0.05, 0.15, 0.25], "X01": [450, 450, 450], "X02": [15, 15, 15], "X03": [25, 25, 25], "X04": [12, 15, 25], "X05": [30, 30, 30], "X06": [2, 1.5, 1.5], "X07": [3.5, 3, 2.5], "X08": [50, 50, 50], "X09": [70, 70, 70], "X10": [6, 8, 8], "X11": [6, 6, 6], "X12": [3.5, 3, 3], "X13": [50, 40, 30], "X14": [25, 30, 35], "X15": [30, 40, 60], "X16": [2, 2, 2], "X17": [2.5, 2, 1.6], "X18": [6, 5, 4.5], "X19": [21, 21, 21], "X20": [1, 0.5, 0], "B01": [4, 4, 4], "B02": [7, 6.5, 6], "B03": [280, 240, 200], "B04": [0.7, 0.9, 1.2], "B05": [850, 950, 1450], "P01": [2.8, 2.8, 2.8], "P01b": [2.5, 2.5, 2.5], "P03": [0.2, 0.2, 0.2], "L01": [10, 10, 10], "L06": [0.4, 0.25, 0.15], "L08": [0.2, 0.1, 0.05], "L11": [0.35, 0.35, 0.35], "L12": [0.15, 0.1, 0.05], "L13": [2, 2, 2], "L14": [0.96, 0.61, 0.61], "C00": ["Bottom-up", "Bottom-up", "Bottom-up"], "C01": [18, 18, 18], "C02": [23.1, 19.99, 15], "C03": [1.31, 1.19, 1.06], "C04": [2.5, 2.09, 1.9], "C05": [300, 250, 240], "C06": [0.106, 0.085, 0.08], "C07": [0.025, 0.025, 0.025], "C08": [0.1, 0.05, 0.03], "C09R": [1.05, 0.78, 0.67], "C09": [1.49, 0.712232, 0.57032], "C11": [0.3, 0.2, 0.17], "C12": [0.05, 0.03, 0.02], "C13": [0.45, 0.35, 0.25], "C14": [1.49, 1.49, 1.49], "C15": [0.33, 0.33, 0.33], "C16": [0.05, 0.03, 0], "F01": [0.0175, 0.0169, 0.008], "F02": [0, 0, 0.02], "S01": [15.45, 15.45, 15.45], "S01d": [13.21, 13.21, 13.21], "S01c": [10.85, 10.85, 10.85], "S15": ["London Living Wage", "London Living Wage", "London Living Wage"], "S16": ["Employed", "Employed", "Employed"], "S12": ["No", "No", "Yes"], "S02": [19.806682, 19.806682, 17.709459], "S03": [17.314815, 17.314815, 17.314815], "S17": [19.806682, 19.806682, 17.709459], "S09": [0.1, 0.05, 0.025], "S09b": [1.5, 1, 0.5], "S10": [375, 300, 190], "S11": [4560, 760, 0], "S13": [0.069, 0.044, 0.039], "S14": [1820, 1820, 1820], "S18": [4, 3, 2], "E05": ["Lease", "Free-on-loan", "Free-on-loan"], "E01": [6720, 4955, 2500], "E02": [3, 3, 5], "E03": [49, 25, 25], "E04": [1297.4, 993.2, 0], "E09": [3500, 2950, 2400], "E11": [4395, 4070, 3745], "E06": [215, 215, 215], "E07": [4, 4, 4], "E13": [60, 50, 40], "L16": [10, 7.5, 5], "R01": [620.01, 478.75, 141.1], "R02": [30, 23, 16], "R03": [4, 3, 2], "R04": [1320, 969.96, 0], "R05": [407.2, 407.2, 0], "R11": [1000, 500, 250], "R12": [1000, 500, 250], "R13": [300, 150, 100], "R14": [120, 0, 0], "R15": [0.04, 0.03, 0.02], "H01": [350, 350, 350], "H02": [600, 600, 600], "H03": [2, 2, 2], "H04": [250, 250, 250], "H05": [1.5, 2, 2.5], "H06": [4, 4, 4], "H07": [6.5, 6, 5.5], "H08": [37.252161, 80.784447, 152.61135], "H09": [0.1, 0.1, 0.1], "H10": [0.8, 0.5, 0.3], "H11": [0.7, 0.6, 0.5], "H12": [0.3, 0.25, 0.25], "H13": [0, 0.15, 0.25], "H14": [0.2, 0, 0], "H15": [50, 0, 0], "H16": [5, 0, 0], "H17": [0, 0, 0], "D01": [0.3, 0.69, 0.8], "D02": [1.5, 2.521739, 3], "D03": [0.1, 0.2, 0.3], "D04": [1000, 1000, 1000], "D05": [5, 5, 5], "D06": [50, 60, 70], "D06b": [70, 80, 100], "K02": [1.7, 1.7, 1.7], "K03": [30, 30, 30], "K08": [1000, 1000, 1000], "FC01": [0.005, 0.01, 0.02], "FC02": [0.01, 0.02, 0.035], "FC03": [0.0025, 0.0075, 0.015], "FC04": [0.3, 0.4, 0.6], "FC05": [0.6, 0.75, 0.9], "FC06": [11, 11, 11], "FC07": ["Typical weekday", "Typical weekday", "Typical weekday"], "FC08": ["Footfall model (MVP)", "Footfall model (MVP)", "Footfall model (MVP)"], "Q01": [12, 24, 36], "Q02": [1, 4, 8], "Q03": [5, 20, 40], "Q04": [2, 6, 10], "Q05": [2, 6, 10], "Q06": [0, 2, 4], "Q07": [0, 0.25, 0.4], "Q08": [0, 0.2, 0.35], "K10": [0, 0, 0], "Q09": ["Yes", "Yes", "Yes"], "Q10": ["2027-04-01 00:00:00", "2027-04-01 00:00:00", "2027-04-01 00:00:00"], "LS01": [8000, 8000, 8000], "LS02": [50000, 50000, 50000], "LS03": [0.3, 0.3, 0.3], "LS04": [130000, 130000, 130000], "LS05": [4, 4, 4], "LS06": [30, 30, 30], "LS08": [0.4, 0.25, 0.15], "LS07": [0.7, 0.5, 0.3], "Z01": ["1 Trading only", "1 Trading only", "1 Trading only"], "G01": [0, 0, 5000], "P13": [0, 2000, 10000], "P14": [0, 3000, 7500], "P15": [0, 3000, 25000], "P16": [0, 0, 25000], "P17": [0, 0, 5000], "G02": [0, 0, 500], "G03": [0, 0, 0], "V01": [16605, 16605, 16605], "V02": [14433, 14433, 14433], "V03": [0.325, 0.325, 0.325], "A12": [200, 200, 200], "A13": [50, 40, 30], "A15": [6, 6, 6], "A16": [4.01, 4.01, 4.01], "A19": [0.4, 0.3, 0.2], "A20": [0.5, 0.5, 0.5], "ID": ["Jan", "Feb", "Mar"], "SE01": [0.1, 0.11, 0.11], "SE02": [0.15, 0.08, 0.05], "SE03": [0.1, 0.11, 0.1], "SE04": [0.06, 0.08, 0.18], "SE05": [0.07, 0.1, 0.1], "SE06": [0.05, 0.1, 0.1]}, "UE": {"bk": {"rev": [676.75, 768.25, 900.75], "staff": [186.299159, 173.001565, 151.147016], "drinks": [131.865, 71.579301, 67.868124], "other": [97.906355, 66.536033, 56.690119], "con": [260.679485, 457.133101, 625.044741], "ph": [10.19, 9.705, 9.3325], "dh": [5.145, 4.965, 4.8225], "dr": [91.75, 107.5, 131.75]}, "ba": {"rev": [1328.539024, 909.002762, 795.470691], "staff": [277.293544, 257.486862, 212.513513], "drinks": [417.2, 170.935644, 114.064074], "other": [87, 50, 35], "con": [547.045481, 430.580255, 433.893104], "ph": [14, 13, 12], "dh": [7, 6.5, 6], "dr": [280, 240, 200]}, "hs": {"rev": [464.94463, 553.021126, 716.332913], "staff": [241.289729, 222.72898, 192.633509], "drinks": [55.505719, 66.167844, 105.200447], "other": [164.897014, 60.147542, 49.373575], "con": [3.252168, 203.976759, 369.125382], "ph": [13, 12, 11], "dh": [6.5, 6, 5.5], "dr": [37.252161, 92.902114, 184.458513]}, "ss": {"rev": [450, 450, 700], "staff": [169.538602, 141.074513, 114.124875], "drinks": [17.88, 10.683478, 14.258009], "other": [90.6, 53.75, 38.75], "con": [171.981398, 244.49201, 532.867115], "ph": [9, 7.5, 6.5], "dh": [5.5, 4.5, 4], "dr": [12, 15, 25]}, "ps": {"rev": [348, 480, 496], "staff": [129.925238, 111.36449, 105.072823], "drinks": [74.5, 28.489274, 17.109611], "other": [87, 50, 35], "con": [56.574762, 290.146236, 338.817566], "ph": [7, 6, 6], "dh": [3.5, 3, 3], "dr": [50, 40, 30]}, "em": {"rev": [750, 1200, 2100], "staff": [237.68018, 198.066817, 159.385135], "drinks": [150, 160, 192], "other": [108, 60.5, 35], "con": [254.31982, 781.433183, 1713.614865], "ph": [12, 10, 9], "dh": [6, 5, 4.5], "dr": [60, 80, 120]}, "fix": [10744.61, 5455.39, 2633.1], "coord": [3604.816069, 1802.408035, 805.780405], "dep": [1465, 983.333333, 480]}, "loyx": [32.9476201745718, 90.2886985507246, 167.155004699166], "oneoff": [269, 207.5, 145], "taxr": 0.19, "p1": [-11967.801226532, -11940.5380331991, -12216.5409515795, 13004.8264008772, 19770.8988282034, 26835.9404833638, 52078.0416606661, 78513.8671753648, 112479.649519722], "dh": [119.24, 119.24, 119.24, 320.16, 400.2, 480.24, 529.61, 741.454, 1000.9629], "rev": [13370.26217351, 14292.8102634822, 15279.0141716625, 41114.4335682819, 53654.3358066079, 67218.1518985184, 87804.0820639679, 127719.817770248, 179146.202395438], "wu_rev": [2.283458, 2.283458, 2.283458], "wu_card": [0.047953, 0.046309, 0.041921], "loy": [0.110005, 0.06292, 0.036002], "teamA": [39.613363, 39.613363, 35.418919], "teamB": [37.121497, 37.121497, 35.024274], "teamC": [56.928178, 56.928178, 52.733734], "rules": {"hol": 0.1207, "niRate": 0.15, "niThr": 5000, "pen": 0.03, "penLo": 6240, "penHi": 50270, "aeTrig": 10000, "hrsB": 1500, "hrsH": 495}, "equip": {"buyUp": [6720, 4955, 2500], "buyWo": [2240, 1651.666667, 500], "leaseUp": [4395, 4070, 3745], "leaseWo": [1465, 1356.666667, 749], "leaseYr": [1297.4, 993.2, 0], "folUp": [3500, 2950, 2400], "folWo": [1166.666667, 983.333333, 480], "folYr": [1471.2, 1620.48, 1860], "cost3buy": [6720, 4955, 2500], "cost3lease": [8287.2, 7049.6, 3745], "cost3fol": [7913.6, 7811.44, 7980]}, "launch": [6894.01, 4417.48185, 3288.420368], "fundNeedBase": 4634.43848767735, "ue_launch": {}, "launchParts": {"stock": [1490, 712.23185, 570.320368], "prepaid": [740.01, 547.75, 173.1], "oneoff": [269, 207.5, 145]}, "sources": [["ILC's own cash", 0, 0, 0], ["Free-on-loan machine (avoids buying)", 2325, 2005, 100], ["Host funding for Deaf hours", 0, 0, 5000], ["Sponsorship per year", 0, 2000, 10000], ["Crowdfunding (one-off)", 0, 3000, 7500], ["Match funding on crowdfunding (one-off)", 0, 3000, 25000], ["Grants per year", 0, 0, 25000], ["Hiring incentive (Youth Jobs Grant)", 0, 0, 5000], ["In-kind product from partners", 0, 0, 500]]};
+// CORE START
+const HOURS = [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+const DAYS = ['Typical weekday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+
+function slotStats(slots) {
+  return slots.map(s => {
+    const [hh, mm] = s.start.split(':').map(Number);
+    const mid = hh * 60 + mm + s.mins / 2;
+    const k = 60 / s.mins;
+    return { ...s, hour: Math.floor(mid / 60), inH: s.inn * k, outH: s.out * k, pastH: s.past * k, movH: (s.inn + s.out + s.past) * k };
+  });
+}
+
+function buildProfile(slots, a) {
+  const st = slotStats(slots);
+  const counted = {};
+  st.forEach(s => { (counted[s.hour] = counted[s.hour] || []).push(s); });
+  const avg = (arr, key) => arr.reduce((t, x) => t + x[key], 0) / arr.length;
+  const typ = {};
+  const cHours = Object.keys(counted).map(Number).sort((x, y) => x - y);
+  cHours.forEach(h => { typ[h] = { inn: avg(counted[h], 'inH'), out: avg(counted[h], 'outH'), past: avg(counted[h], 'pastH'), how: 'counted', n: counted[h].length }; });
+  HOURS.forEach(h => {
+    if (typ[h]) return;
+    if (h === 8 || h === 9) {
+      const f = h === 8 ? a.f8 : a.f9, b = typ[10];
+      typ[h] = { inn: b.inn * f, out: b.out * f, past: b.past * f, how: 'estimated', n: 0 };
+      return;
+    }
+    const lo = Math.max(...cHours.filter(x => x < h)), hi = Math.min(...cHours.filter(x => x > h));
+    const t = (h - lo) / (hi - lo), L = typ[lo], H = typ[hi];
+    typ[h] = { inn: L.inn + (H.inn - L.inn) * t, out: L.out + (H.out - L.out) * t, past: L.past + (H.past - L.past) * t, how: 'interpolated', n: 0 };
+  });
+  // day factors: each slot's movements vs its hour's average, averaged by weekday
+  const hourAvgMov = {};
+  cHours.forEach(h => { hourAvgMov[h] = avg(counted[h], 'movH'); });
+  const factors = { 'Typical weekday': 1 };
+  ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].forEach(d => {
+    const ds = st.filter(s => s.day === d);
+    factors[d] = ds.length ? ds.reduce((t, s) => t + s.movH / hourAvgMov[s.hour], 0) / ds.length : 1;
+  });
+  const own = {};
+  ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].forEach(d => {
+    own[d] = {};
+    const ds = st.filter(s => s.day === d);
+    [...new Set(ds.map(s => s.hour))].forEach(h => {
+      const hs = ds.filter(s => s.hour === h);
+      own[d][h] = { inn: avg(hs, 'inH'), out: avg(hs, 'outH'), past: avg(hs, 'pastH') };
+    });
+  });
+  return { typ, factors, slots: st, own };
+}
+
+function unitEconomics(a) {
+  const shelf = (1 - a.blackShare) * a.priceMilk + a.blackShare * a.priceBlack;
+  const rev = shelf / (1 + a.vat);
+  const card = shelf * a.cardPct + a.cardFixed;
+  const loyalty = (a.redeem / a.stamps) * rev + (a.redeem / a.stamps) * a.pif * (a.priceMilk / (1 + a.vat));
+  const commission = a.commission * rev;
+  const unitCost = a.cupCost + card + loyalty + commission;
+  return { shelf, rev, card, loyalty, commission, unitCost, perCup: rev - unitCost };
+}
+
+function hourly(prof, a, day, support, team) {
+  const f = prof.factors[day] || 1;
+  const cap = team === 'two' ? a.cap2 : a.cap1;
+  const teamCost = team === 'two' ? a.teamA : a.teamB;
+  const u = unitEconomics(a);
+  const lift = support === 'sponsored' ? a.uplift : 1;
+  return HOURS.map(h => {
+    const p = prof.typ[h];
+    const o = day !== 'Typical weekday' && prof.own && prof.own[day] ? prof.own[day][h] : null;
+    const inn = o ? o.inn : p.inn * f, out = o ? o.out : p.out * f, past = o ? o.past : p.past * f;
+    const how = o ? 'counted that day' : (day === 'Typical weekday' ? p.how : (p.how === 'counted' ? 'counted on other days' : p.how));
+    const demand = (past * a.cPast + out * a.cOut + inn * a.cIn) * lift;
+    const sold = Math.min(demand, cap);
+    return { h, how, inn, out, past, mov: inn + out + past, demand, cap, sold, lost: Math.max(0, demand - cap),
+             conv: (inn + out + past) ? sold / (inn + out + past) : 0, contribution: sold * u.perCup, pays: sold * u.perCup - teamCost, teamCost };
+  });
+}
+
+function dayResult(rows, a, start, end, support, team) {
+  const u = unitEconomics(a);
+  const open = rows.filter(r => r.h >= start && r.h < end);
+  const hrs = end - start;
+  const teamCost = team === 'two' ? a.teamA : a.teamB;
+  const cups = open.reduce((t, r) => t + r.sold, 0);
+  const mov = open.reduce((t, r) => t + r.mov, 0);
+  const lost = open.reduce((t, r) => t + r.lost, 0);
+  const revenue = cups * u.rev;
+  const cupCosts = cups * u.unitCost;
+  const staffService = hrs * teamCost;
+  const staffSetup = a.setup * teamCost;
+  const other = a.transport + a.rent + a.utilities + a.pitch;
+  const base = revenue - cupCosts - staffService - staffSetup - other;
+  const termFee = a.fee * (1 - a.termShare * a.termDisc);
+  let support$ = 0;
+  if (support === 'supported') support$ = termFee;
+  if (support === 'minimum') support$ = Math.max(0, a.minSpend - revenue);
+  if (support === 'sponsored') support$ = a.sponsorFee;
+  const result = base + support$;
+  const fixed = staffService + staffSetup + other;
+  let beCups;
+  if (support === 'minimum') beCups = a.minSpend >= fixed ? 0 : Math.max(fixed / u.perCup, a.minSpend / u.rev);
+  else beCups = Math.max(0, (fixed - support$) / u.perCup);
+  return { start, end, hrs, cups, mov, lost, revenue, cupCosts, staffService, staffSetup, other, support$, result, base,
+           beCups, beConv: mov ? beCups / mov : 0, conv: mov ? cups / mov : 0, paidHours: hrs + a.setup, perPaidHour: result / (2 * (hrs + a.setup)) };
+}
+
+function bestWindows(rows, a, support, team) {
+  const all = [];
+  for (let s = 8; s <= 18; s++) for (let e = s + 1; e <= 19; e++) all.push(dayResult(rows, a, s, e, support, team));
+  const byLen = {};
+  all.forEach(w => { if (!byLen[w.hrs] || w.result > byLen[w.hrs].result) byLen[w.hrs] = w; });
+  const best = all.reduce((b, w) => (!b || w.result > b.result ? w : b), null);
+  return { all, byLen, best };
+}
+// CORE END
+// SITECORE START
+const SCI = { worst: 0, base: 1, best: 2 };
+function mk(M) {
+  const P = (id, sc) => { const v = M.IN[id]; return v ? v[SCI[sc]] : undefined; };
+  const T3 = (arr, sc) => arr[SCI[sc]];
+  const teamA = sc => T3(M.teamA, sc), teamB = sc => T3(M.teamB, sc);
+
+  function quoteCart(o, sc) {
+    const tiers = { Small: ['T01', 'T02', 'T03', 'T04', 'T05'], Standard: ['T06', 'T07', 'T08', 'T09', 'T10'], Large: ['T11', 'T12', 'T13', 'T14', 'T15'] };
+    const payg = o.tier === 'Pay-as-you-go';
+    const t = payg ? tiers.Small : tiers[o.tier];
+    const base = P(o.rate === 'Corporate' ? t[1] : t[0], sc);
+    const drinks = payg ? o.guests : P(t[2], sc);
+    const hours = (payg ? P('T09', sc) : P(t[3], sc)) + o.extraHours;
+    const paid = (payg ? P('T10', sc) : P(t[4], sc)) + o.extraHours;
+    const large = o.tier === 'Large';
+    const team = large ? 'Two baristas' : 'Deaf barista + helper';
+    const tc = large ? teamA(sc) : teamB(sc);
+    const cap = large ? P('D06b', sc) : P('D06', sc);
+    const guestSales = payg ? o.guests * T3(M.wu_rev, sc) : 0;
+    const pkg = payg ? Math.max(base, guestSales) : base;
+    const add = {
+      hours: o.extraHours * P('A01', sc), drinks: o.extraDrinks * P('A03', sc),
+      bsl: o.bsl ? (o.rate === 'Corporate' ? P('A07', sc) : P('A06', sc)) : 0,
+      tasting: o.tasting ? P('A12', sc) : 0, bags: o.bags * P('A15', sc),
+      sleeves: o.sleeves ? (drinks + o.extraDrinks) * P('A19', sc) * (1 + P('A20', sc)) : 0, travel: o.travel
+    };
+    const quote = pkg + add.hours + add.drinks + add.bsl + add.tasting + add.bags + add.sleeves + add.travel;
+    const vat = quote * P('P03', sc);
+    const staff = paid * tc;
+    const drinkCost = (drinks + o.extraDrinks + o.extraHours * P('A01b', sc)) * P('C09', sc);
+    const cardLoy = payg ? o.guests * (T3(M.wu_card, sc) + T3(M.loy, sc)) : 0;
+    const addCost = (o.bsl ? P('A08', sc) * P('S17', sc) + P('A09', sc) * P('A10', sc) : 0) + (o.tasting ? P('A13', sc) : 0) + o.bags * P('A16', sc)
+      + (o.sleeves ? (drinks + o.extraDrinks) * P('A19', sc) : 0) + (o.extraDrinks > 0 ? 0.2 * tc : 0);
+    const transport = P('T25', sc) + o.travel;
+    const floor = staff + drinkCost + cardLoy + addCost + transport;
+    const flags = [];
+    if (quote < floor) flags.push(['bad', 'Below the price floor: do not quote this.']);
+    if (drinks + o.extraDrinks > hours * cap) flags.push(['warn', 'More drinks than the team can make: add an hour or a second barista.']);
+    if (o.tier === 'Small' && o.extraDrinks > 0) flags.push(['warn', 'Extra drinks are sold on Standard and Large only: suggest Standard.']);
+    if (o.lse) flags.push(['info', `LSE can use ILC as a single supplier until total orders pass £${P('LS01', sc).toLocaleString('en-GB')} (about ${Math.round(P('LS01', sc) / Math.max(1, quote))} bookings like this). LSE pays 30 days later and cannot pay a deposit.`]);
+    return { kind: 'cart', quote, vat, total: quote + vat, clientCost: o.reclaim ? quote : quote + vat, floor, contribution: quote - floor,
+      parts: [['Package', pkg], ['Extra hours', add.hours], ['Extra drinks', add.drinks], ['Mini BSL moment', add.bsl], ['Coffee tasting', add.tasting], ['Bean gift bags', add.bags], ['Branded sleeves', add.sleeves], ['Extra travel', add.travel]],
+      costs: [['Staff', staff], ['Coffee, milk and cups', drinkCost], ['Card fees and loyalty', cardLoy], ['Add-on costs', addCost], ['Travel', transport]],
+      deafHours: paid + (o.bsl ? P('A08', sc) : 0), cancel: quote * P('T26', sc), team, paid, drinks: drinks + o.extraDrinks, hours, flags };
+  }
+  function quoteSS(size, sc) {
+    const n = Math.min(size, P('X05', sc));
+    const rev = P('X01', sc) + Math.max(0, n - P('X02', sc)) * P('X03', sc);
+    const staff = P('X06', sc) * P('S17', sc) + P('X07', sc) * teamB(sc);
+    const drinks = n * P('C09', sc), other = n * P('A10', sc) + P('T25', sc);
+    return { kind: 'ss', quote: rev, n, floor: staff + drinks + other, costs: [['Deaf presenter and cart team', staff], ['Coffee for guests', drinks], ['Sign cards and travel', other]], deafHours: P('X06', sc) + P('X07', sc) };
+  }
+  function quotePS(guests, rate, sc) {
+    const n = Math.max(guests, P('X11', sc));
+    const price = rate === 'Corporate' ? P('X09', sc) : P('X08', sc);
+    const rev = n * price, staff = P('X12', sc) * teamB(sc), milk = P('X13', sc) * P('C09', sc), other = P('T25', sc);
+    return { kind: 'ps', quote: rev, n, price, floor: staff + milk + other, costs: [['Barista and helper', staff], ['Practice milk and coffee', milk], ['Travel', other]], deafHours: P('X12', sc) };
+  }
+  function quoteMartini(guests, perHead, sc) {
+    const rev = guests * perHead, cocktails = guests * P('X16', sc);
+    const staff = P('X18', sc) * teamA(sc), ingr = cocktails * P('X17', sc), other = P('X19', sc) * P('X20', sc) + P('T25', sc);
+    return { kind: 'em', quote: rev, floor: staff + ingr + other, costs: [['Two baristas', staff], ['Cocktail ingredients', ingr], ['Event notice share and travel', other]], deafHours: P('X18', sc), cocktails };
+  }
+  function quoteBrand(hours, paid, drinks, markup, sc) {
+    const staff = paid * teamA(sc), dc = drinks * P('C09', sc), tr = P('T25', sc), floor = staff + dc + tr, rate = floor * (1 + markup);
+    return { kind: 'ba', quote: rate, floor, costs: [['Two baristas', staff], ['Free drinks', dc], ['Travel', tr]], deafHours: paid, perHour: rate / hours,
+      capOk: drinks <= hours * P('D06b', sc), market: rate >= 850 && rate <= 1450 ? 'within the London range (£850–£1,450)' : rate < 850 ? 'below the London range' : 'above the London range' };
+  }
+  const STREAMS = ['bk', 'ba', 'hs', 'ss', 'ps', 'em'];
+  function plan(vol, sc) {
+    const u = M.UE, g = [1, 1 + vol.g2, (1 + vol.g2) * (1 + vol.g3)];
+    const s13 = P('S13', sc), c16 = P('C16', sc), r15 = P('R15', sc), pIdx = P('Q09', sc) === 'Yes';
+    const yrs = [0, 1, 2].map(n => {
+      const wi = Math.pow(1 + s13, n), ii = Math.pow(1 + c16, n), oi = Math.pow(1 + r15, n), pi = pIdx ? wi : 1;
+      const units = STREAMS.map(k => vol[k] * g[n]);
+      const sum = f => STREAMS.reduce((t, k, i) => t + units[i] * f(k), 0);
+      const rev = sum(k => T3(u[k].rev, sc)) * pi;
+      const byStream = Object.fromEntries(STREAMS.map((k, i) => [k, units[i] * T3(u[k].rev, sc) * pi]));
+      const staff = sum(k => T3(u[k].staff, sc)) * wi, drinks = sum(k => T3(u[k].drinks, sc)) * ii, other = sum(k => T3(u[k].other, sc)) * oi;
+      const loyx = n === 0 ? T3(M.loyx, sc) * (vol.hs * T3(u.hs.dr, sc) + vol.bk * P('T22', sc) * P('T16', sc)) / Math.max(1e-9, (P('Q03', sc) * T3(u.hs.dr, sc) + P('Q01', sc) * P('T22', sc) * P('T16', sc))) : 0;
+      const contribution = rev - staff - drinks - other - loyx;
+      const fixed = T3(u.fix, sc) * oi, coord = T3(u.coord, sc) * wi, dep = T3(u.dep, sc), oneoff = n === 0 ? T3(M.oneoff, sc) : 0;
+      const profit = contribution - fixed - coord - dep - oneoff;
+      return { units, rev, byStream, staff, drinks, other, loyx, contribution, fixed, coord, dep, oneoff, profit,
+        deafHours: sum(k => T3(u[k].dh, sc)), cups: sum(k => T3(u[k].dr, sc)), personHours: sum(k => T3(u[k].ph, sc)) };
+    });
+    const fixedY1 = T3(M.UE.fix, sc) + T3(M.UE.coord, sc) + T3(M.UE.dep, sc);
+    const bkCon = T3(M.UE.bk.con, sc);
+    return { yrs, pays: yrs.every(y => y.profit >= 0), grows: yrs[1].profit > yrs[0].profit && yrs[2].profit > yrs[1].profit,
+      breakEven: bkCon > 0 ? fixedY1 / bkCon : Infinity, fixedY1, bkCon };
+  }
+  function deal(t, sc) {
+    const sales = t.guests * T3(M.wu_rev, sc);
+    const revenue = t.fee + Math.max(sales, t.minimum);
+    const staff = t.paid * (t.team === 'a' ? teamA(sc) : teamB(sc));
+    const drinks = (t.guests + t.free) * P('C09', sc) + t.guests * (T3(M.wu_card, sc) + T3(M.loy, sc));
+    const host = sales * t.share + t.rent;
+    const result = revenue - staff - drinks - host - t.transport;
+    return { sales, revenue, staff, drinks, host, transport: t.transport, result, verdict: result < 0 ? 'Loses money' : result < 100 ? 'Thin: under £100' : 'Worth doing' };
+  }
+  function staffCost(o) {
+    const R = M.rules;
+    const one = (wage, hours, under21) => {
+      const gross = wage * hours * (o.freelance ? 1 : 1 + R.hol);
+      const ni = (o.freelance || o.ea || under21) ? 0 : Math.max(0, gross - R.niThr) * R.niRate;
+      const pen = o.freelance ? 0 : (gross > R.aeTrig ? (Math.min(gross, R.penHi) - R.penLo) * R.pen : 0);
+      return { gross, ni, pen, total: gross + ni + pen, perHour: (gross + ni + pen) / hours };
+    };
+    const b = one(o.wage, o.hoursB, false), h = one(o.helperWage, o.hoursH, true);
+    return { barista: b, helper: h, teamA: 2 * b.perHour, teamB: b.perHour + h.perHour, teamC: b.perHour + h.perHour + o.presenter };
+  }
+  function placement(o, sc) {
+    const margin = o.charge - o.cost, hours = o.perWeek * o.weeks;
+    return { margin, hours, annual: margin * hours, fte: hours / P('S14', sc), hostCharge: o.charge * hours };
+  }
+  function startup(route, sc, wc) {
+    const e = M.equip, up = { 'Free-on-loan': T3(e.folUp, sc), Lease: T3(e.leaseUp, sc), Buy: T3(e.buyUp, sc) }[route];
+    const yearly = { 'Free-on-loan': T3(e.folYr, sc), Lease: T3(e.leaseYr, sc), Buy: 0 }[route];
+    const writeOff = { 'Free-on-loan': T3(e.folWo, sc), Lease: T3(e.leaseWo, sc), Buy: T3(e.buyWo, sc) }[route];
+    const three = { 'Free-on-loan': T3(e.cost3fol, sc), Lease: T3(e.cost3lease, sc), Buy: T3(e.cost3buy, sc) };
+    const L = M.launchParts; const parts = [['Cart and kit (' + route.toLowerCase() + ')', up], ['Opening stock', T3(L.stock, sc)], ['First-year insurance and hygiene training', T3(L.prepaid, sc)], ['Card reader, jugs, stencil, sign cards', T3(L.oneoff, sc)]];
+    const launch = parts.reduce((t, p) => t + p[1], 0);
+    return { parts, launch, wc, total: launch + wc, yearly, writeOff, three };
+  }
+  return { P, T3, quoteCart, quoteSS, quotePS, quoteMartini, quoteBrand, plan, deal, staffCost, placement, startup, STREAMS, teamA, teamB };
+}
+// SITECORE END
+const GBP = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+const money = v => (v < -0.5 ? '−' : '') + GBP.format(Math.abs(Math.round(v)));
+const signed = v => (v > 0.5 ? '+' : '') + money(v);
+const t12 = h => { const x = ((h + 11) % 12) + 1; return x + (h < 12 || h === 24 ? 'am' : 'pm'); };
+const $ = id => document.getElementById(id);
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const oneIn = s => (s > 0 ? Math.max(1, Math.round(1 / s)) : '—');
+
+const DAYLAB = { 'Typical weekday': 'Typical day', Monday: 'Monday', Tuesday: 'Tuesday', Wednesday: 'Wednesday', Thursday: 'Thursday', Friday: 'Friday' };
+const DEALS = [
+  { v: 'supported', t: 'Host pays a fee', short: 'with the host paying a fee' },
+  { v: 'minimum', t: 'Host guarantees sales', short: 'with the host guaranteeing sales' },
+  { v: 'sponsored', t: 'Sponsor makes coffee £2', short: 'with a sponsor making coffee £2' },
+  { v: 'none', t: 'No help: sales only', short: 'with no help from a host' }
+];
+const LENS = [2, 3, 4, 5, 6, 'best'];
+const QUICK = [['Morning', 9, 13], ['Lunchtime', 11, 15], ['Afternoon', 13, 17], ['All day', 8, 18]];
+const ADV = [
+  ['Team', 'special'],
+  ['Prices (with VAT)', [['priceMilk', 'Coffee with milk (£)', 1, .05], ['priceBlack', 'Black coffee or tea (£)', 1, .05]]],
+  ['Who buys (% of people)', [['cPast', 'Walking past (%)', 100, .05], ['cOut', 'Leaving the library (%)', 100, .05], ['cIn', 'Going into the library (%)', 100, .05]]],
+  ['Costs', [['cupCost', 'Coffee, milk and cup per drink (£)', 1, .01], ['teamB', 'Barista + helper per hour (£)', 1, .5], ['teamA', 'Two baristas per hour (£)', 1, .5], ['setup', 'Set-up and pack-down (hours)', 1, .5], ['transport', 'Travel per day (£)', 1, 5]]],
+  ['Host and sponsor', [['fee', 'Host fee (£)', 1, 10], ['minSpend', 'Guaranteed sales (£)', 1, 25], ['sponsorFee', 'Sponsor fee (£)', 1, 10], ['uplift', 'Sponsor: how many more people buy (×)', 1, .1]]]
+];
+
+const S = { sc: 'base', a: { ...DATA.presets.base }, day: 'Typical weekday', team: 'one', deal: 'supported', start: 11, end: 15, len: 4, prev: null };
+
+function rowsFor(day, deal) { return hourly(buildProfile(DATA.slots, S.a), S.a, day, deal, S.team); }
+function bestFor(day, deal, len) {
+  const rows = rowsFor(day, deal); let best = null;
+  for (let s = 8; s <= 18; s++) for (let e = s + 1; e <= 19; e++) {
+    const L = e - s; if (len === 'best' ? L < 3 : L !== len) continue;
+    const w = dayResult(rows, S.a, s, e, deal, S.team); if (!best || w.result > best.result) best = w;
+  }
+  return best;
+}
+
+function init() {
+  ['Typical weekday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].forEach(d => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = DAYLAB[d]; b.dataset.day = d;
+    b.onclick = () => change(() => { S.day = d; }); $('pl-days').appendChild(b);
+  });
+  DEALS.forEach(dl => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = dl.t; b.dataset.deal = dl.v;
+    b.onclick = () => change(() => { S.deal = dl.v; }); $('pl-deals').appendChild(b);
+  });
+  LENS.forEach(L => {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.len = L;
+    b.textContent = L === 'best' ? 'Best length (3+ hours)' : plural(L, 'hour');
+    b.onclick = () => { S.len = L; renderMatrix(); updatePressed(); }; $('lens').appendChild(b);
+  });
+  QUICK.forEach(([n, s, e]) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = `${n} ${t12(s)}–${t12(e)}`;
+    b.onclick = () => change(() => { S.start = s; S.end = e; }); $('chips').appendChild(b);
+  });
+  HOURS.forEach(h => {
+    const c = document.createElement('div'); c.className = 'bcol'; c.innerHTML = '<span class="n"></span><span class="b"></span>';
+    c.onclick = () => change(() => { if (h < S.start) S.start = h; else if (h >= S.end) S.end = h + 1; else if (h - S.start < S.end - 1 - h) S.start = Math.min(h + 1, S.end - 1); else S.end = Math.max(h, S.start + 1); });
+    $('bars').appendChild(c);
+  });
+  const line = document.createElement('div'); line.className = 'bline'; line.innerHTML = '<span></span>'; $('bars').appendChild(line);
+  for (let h = 8; h <= 19; h++) { const x = document.createElement('span'); x.textContent = t12(h); x.style.left = `calc(11px + (100% - 22px) * ${(h - 8) / 11})`; $('xl').appendChild(x); }
+  $('r-open').oninput = e => change(() => { const v = +e.target.value; S.start = Math.min(v, S.end - 1); }, true);
+  $('r-close').oninput = e => change(() => { const v = +e.target.value; S.end = Math.max(v, S.start + 1); }, true);
+  $('reset').onclick = () => change(() => { S.sc = G.ol; S.a = { ...DATA.presets[G.ol] }; buildAdv(); });
+  $('slots').innerHTML = DATA.slots.map(s => `<tr><td>${s.id}</td><td>${s.day}</td><td>${s.date}</td><td>${s.start}</td><td class="rr">${s.mins}</td><td class="rr">${s.inn}</td><td class="rr">${s.out}</td><td class="rr">${s.past}</td></tr>`).join('');
+  $('mhead').innerHTML = '<tr><th></th>' + DEALS.map(d => `<th>${d.t}</th>`).join('') + '</tr>';
+  buildAdv();
+}
+
+function buildAdv() {
+  const box = $('adv'); box.innerHTML = '';
+  ADV.forEach(([title, items]) => {
+    const g = document.createElement('div'); g.className = 'grp'; g.innerHTML = `<b>${title}</b>`;
+    if (items === 'special') {
+      g.innerHTML += `<p class="muted">The outlook switch at the top of the page applies here too.</p><label>Team<select id="team"><option value="one">Deaf barista + student helper</option><option value="two">Two baristas (sells faster)</option></select></label>`;
+      box.appendChild(g);
+      $('team').value = S.team;
+      $('team').onchange = e => change(() => { S.team = e.target.value; });
+      return;
+    }
+    items.forEach(([k, lab, sc, st]) => {
+      const l = document.createElement('label'); l.textContent = lab;
+      const i = document.createElement('input'); i.type = 'number'; i.step = st; i.min = 0; i.value = +(S.a[k] * sc).toFixed(4);
+      i.oninput = () => { const v = parseFloat(i.value); if (!isNaN(v)) change(() => { S.a[k] = v / sc; S.sc = 'custom';  }); };
+      l.appendChild(i); g.appendChild(l);
+    });
+    box.appendChild(g);
+  });
+}
+
+function label(st = S) { return `${DAYLAB[st.day]}, ${t12(st.start)}–${t12(st.end)}, ${DEALS.find(d => d.v === st.deal).t.toLowerCase()}`; }
+
+function change(fn, fromSlider) {
+  const key = () => [S.day, S.deal, S.start, S.end, S.team, S.sc, JSON.stringify(S.a)].join('|');
+  const k0 = key(), before = calc(), lab = label();
+  fn();
+  if (key() === k0) { if (fromSlider) { $('r-open').value = S.start; $('r-close').value = S.end; } return; }
+  S.prev = { result: before.d.result, label: lab };
+  render(fromSlider);
+}
+
+function calc() { const rows = rowsFor(S.day, S.deal); return { rows, d: dayResult(rows, S.a, S.start, S.end, S.deal, S.team) }; }
+
+function updatePressed() {
+  document.querySelectorAll('[data-day]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.day === S.day)));
+  document.querySelectorAll('[data-deal]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.deal === S.deal)));
+  document.querySelectorAll('[data-len]').forEach(b => b.setAttribute('aria-pressed', String(String(S.len) === b.dataset.len)));
+}
+
+function render(fromSlider) {
+  const { rows, d } = calc();
+  const u = unitEconomics(S.a);
+  const teamCost = S.team === 'two' ? S.a.teamA : S.a.teamB;
+  const need = teamCost / u.perCup;
+  updatePressed();
+  // hours text and slider
+  $('hrs-text').textContent = `${t12(S.start)}–${t12(S.end)}`; $('hrs-len').textContent = plural(S.end - S.start, 'hour');
+  if (!fromSlider) { $('r-open').value = S.start; $('r-close').value = S.end; }
+  else { $('r-open').value = S.start; $('r-close').value = S.end; }
+  const pos = v => `calc(11px + (100% - 22px) * ${(v - 8) / 11})`;
+  $('xl').querySelectorAll('span').forEach((x, i) => x.classList.toggle('on', i + 8 === S.start || i + 8 === S.end));
+  $('sel').style.left = pos(S.start); $('sel').style.width = `calc((100% - 22px) * ${(S.end - S.start) / 11})`;
+  // bars
+  const max = Math.max(need, ...rows.map(r => r.sold)) * 1.14;
+  const cols = $('bars').querySelectorAll('.bcol');
+  rows.forEach((r, i) => {
+    const on = r.h >= S.start && r.h < S.end;
+    cols[i].classList.toggle('on', on);
+    cols[i].querySelector('.b').style.height = (r.sold / max * 100).toFixed(1) + '%';
+    cols[i].querySelector('.n').textContent = Math.round(r.sold);
+    cols[i].title = `${t12(r.h)}–${t12(r.h + 1)}: about ${Math.round(r.mov).toLocaleString('en-GB')} people pass, ${Math.round(r.sold)} buy (${r.how})`;
+  });
+  const line = $('bars').querySelector('.bline');
+  line.style.bottom = (need / max * 100).toFixed(1) + '%';
+  line.querySelector('span').textContent = `${Math.round(need)} an hour pays the staff`;
+  const openRows = rows.filter(r => r.h >= S.start && r.h < S.end);
+  const paying = openRows.filter(r => r.sold >= need);
+  const busiest = rows.reduce((b, r) => (r.sold > b.sold ? r : b), rows[0]);
+  const helper = S.deal === 'none' ? '' : S.deal === 'sponsored' ? ' The other hours rely on the sponsor’s money.' : ' The other hours rely on the host’s money.';
+  $('insight').textContent = paying.length === 0
+    ? `No open hour sells the ${Math.round(need)} coffees needed to pay the two staff. The busiest hour is ${t12(busiest.h)}–${t12(busiest.h + 1)} with about ${Math.round(busiest.sold)}.${helper}`
+    : `${paying.length === openRows.length ? 'Every open hour' : paying.length + ' of ' + plural(openRows.length, 'open hour')} ${paying.length === 1 && paying.length !== openRows.length ? 'sells' : 'sell'} enough to pay the two staff${paying.length === openRows.length ? '' : ' (' + paying.map(r => t12(r.h)).join(', ') + ')'}.${paying.length === openRows.length ? '' : (S.deal === 'none' ? ' The others cost more in staff than they sell.' : helper)}`;
+  // result
+  $('res-title').textContent = `${DAYLAB[S.day]}, ${DEALS.find(x => x.v === S.deal).t.toLowerCase()}`;
+  const big = $('big'); big.textContent = signed(d.result); big.className = 'big ' + (d.result >= 0 ? 'g' : 'l');
+  const dl = $('delta');
+  if (S.prev && Math.abs(d.result - S.prev.result) >= 0.5) {
+    const diff = d.result - S.prev.result; dl.hidden = false; dl.className = 'delta ' + (diff > 0 ? 'g' : 'l');
+    dl.textContent = `${diff > 0 ? '▲' : '▼'} ${money(Math.abs(diff))} ${diff > 0 ? 'more' : 'less'} than before`;
+    dl.title = 'Before: ' + S.prev.label;
+  } else if (S.prev) { dl.hidden = false; dl.className = 'delta z'; dl.textContent = 'Same as before'; }
+  else dl.hidden = true;
+  $('sentence').innerHTML = `Open ${t12(S.start)}–${t12(S.end)}, the cart sells about <b>${Math.round(d.cups)} coffees</b> and ${d.result >= 0 ? 'makes' : 'loses'} <b>${money(Math.abs(d.result))}</b> ${DEALS.find(x => x.v === S.deal).short}.`;
+  const inLabel = S.deal === 'minimum' ? 'Host top-up' : S.deal === 'sponsored' ? 'Sponsor fee' : 'Host fee';
+  const inParts = [['Coffee sales', d.revenue, 'var(--in1)'], [inLabel, d.support$, 'var(--in2)']];
+  const outParts = [['Staff', d.staffService + d.staffSetup, 'var(--out1)'], ['Coffee, milk, cups, fees', d.cupCosts, 'var(--out2)'], ['Travel', d.other, 'var(--out3)']];
+  const tIn = inParts.reduce((t, p) => t + p[1], 0), tOut = outParts.reduce((t, p) => t + p[1], 0), sc = Math.max(tIn, tOut) || 1;
+  const bar = ps => ps.filter(p => p[1] > 0.5).map(p => `<i style="width:${(p[1] / sc * 100).toFixed(1)}%;background:${p[2]}" title="${p[0]}: ${money(p[1])}"></i>`).join('');
+  const key = ps => ps.filter(p => p[1] > 0.5).map(p => `<span><i style="background:${p[2]}"></i>${p[0]} ${money(p[1])}</span>`).join('');
+  $('money').innerHTML = `<div class="mrow"><div class="top"><span>Money in</span><span>${money(tIn)}</span></div><div class="track2">${bar(inParts)}</div><div class="mkey">${key(inParts)}</div></div>
+    <div class="mrow"><div class="top"><span>Money out</span><span>${money(tOut)}</span></div><div class="track2">${bar(outParts)}</div><div class="mkey">${key(outParts)}</div></div>`;
+  const beTxt = d.beCups <= 0.5 ? 'Covered' : Math.round(d.beCups) + ' coffees';
+  $('facts').innerHTML = `<div class="fact"><b>${Math.round(d.mov).toLocaleString('en-GB')}</b><span>people pass while open</span></div>
+    <div class="fact"><b>1 in ${oneIn(d.conv)}</b><span>of them buy</span></div>
+    <div class="fact"><b>${beTxt}</b><span>needed to break even</span></div>`;
+  const be = $('be');
+  if (d.beCups <= 0.5) { be.className = 'be g'; be.textContent = `The ${S.deal === 'minimum' ? 'guaranteed sales cover' : S.deal === 'sponsored' ? 'sponsor’s money covers' : 'host’s fee covers'} the staff and travel, so each coffee sold adds about £${u.perCup.toFixed(2)}.`; }
+  else if (d.cups >= d.beCups) { be.className = 'be g'; be.textContent = `It needs about ${Math.round(d.beCups)} coffees to cover its costs and sells ${Math.round(d.cups)}.`; }
+  else { be.className = 'be l'; be.textContent = `To break even it would need about ${Math.round(d.beCups)} coffees: 1 in ${oneIn(d.beConv)} people passing buying, but only about 1 in ${oneIn(d.conv)} do.`; }
+  // tries
+  const L = S.end - S.start; const bestL = bestFor(S.day, S.deal, L);
+  const tries = [];
+  if (bestL && bestL.start !== S.start) tries.push({ wide: true, t: `Best ${plural(L, 'hour')} on this day: ${t12(bestL.start)}–${t12(bestL.end)}`, w: bestL });
+  [['Open 1 hour earlier', S.start - 1, S.end], ['Close 1 hour later', S.start, S.end + 1], ['Open 1 hour later', S.start + 1, S.end], ['Close 1 hour earlier', S.start, S.end - 1]].forEach(([t, s, e]) => {
+    tries.push(s < 8 || e > 19 || e <= s ? { t, disabled: true } : { t, w: dayResult(rows, S.a, s, e, S.deal, S.team) });
+  });
+  $('tries').innerHTML = '';
+  tries.forEach(o => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'try' + (o.wide ? ' wide' : '');
+    if (o.disabled) { b.disabled = true; b.innerHTML = `<span class="t">${o.t}</span><span class="d z">Not possible</span>`; }
+    else {
+      const diff = o.w.result - d.result;
+      b.innerHTML = `<span class="t">${o.t}</span><span class="d ${Math.abs(diff) < 0.5 ? 'z' : diff > 0 ? 'g' : 'l'}">${Math.abs(diff) < 0.5 ? 'Same result' : signed(diff) + ' for the day'}</span>`;
+      b.onclick = () => change(() => { S.start = o.w.start; S.end = o.w.end; });
+    }
+    $('tries').appendChild(b);
+  });
+  $('prof').innerHTML = rows.map(r => `<tr><td>${t12(r.h)}–${t12(r.h + 1)}</td><td>${r.how}</td><td class="rr">${Math.round(r.inn)}</td><td class="rr">${Math.round(r.out)}</td><td class="rr">${Math.round(r.past)}</td><td class="rr">${Math.round(r.sold)}</td></tr>`).join('');
+  renderMatrix();
+}
+
+function renderMatrix() {
+  const days = ['Typical weekday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+  $('mbody').innerHTML = '';
+  days.forEach(day => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<th class="day" scope="row">${DAYLAB[day]}</th>`;
+    DEALS.forEach(dl => {
+      const w = bestFor(day, dl.v, S.len);
+      const td = document.createElement('td');
+      let sub = `${Math.round(w.cups)} coffees`;
+      if (dl.v === 'minimum') sub += w.support$ > 0.5 ? `, host tops up ${money(w.support$)}` : ', no top-up';
+      else sub += w.beCups <= 0.5 ? ', costs covered' : `, break-even ${Math.round(w.beCups)}`;
+      const cur = day === S.day && dl.v === S.deal && w.start === S.start && w.end === S.end;
+      td.innerHTML = `<button type="button" class="cell${cur ? ' cur' : ''}"><span class="w">${t12(w.start)}–${t12(w.end)}</span><span class="r ${w.result >= 0 ? 'g' : 'l'}">${signed(w.result)}</span><span class="s">${sub}</span></button>`;
+      td.querySelector('button').onclick = () => { change(() => { S.day = day; S.deal = dl.v; S.start = w.start; S.end = w.end; }); window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+      td.querySelector('button').setAttribute('aria-label', `${DAYLAB[day]}, ${dl.t}: best ${t12(w.start)} to ${t12(w.end)}, ${signed(w.result)}, ${sub}. Show this.`);
+      tr.appendChild(td);
+    });
+    $('mbody').appendChild(tr);
+  });
+  const notes = [
+    'With a fixed host fee, shorter days usually come out on top: most hours sell fewer coffees than the staff cost, so each extra hour costs money. Busy afternoons lose the least.',
+    'With guaranteed sales, quiet early hours can look best because the host pays the gap. A host is unlikely to renew a deal that needs a big top-up, so busier hours are the safer choice.',
+    'With a sponsor making coffee £2, about twice as many people buy, so longer days can pay.',
+    'Tuesday and Thursday match a typical day because their counts were the only ones taken at those times.'
+  ];
+  $('notes').innerHTML = notes.map(n => `<li>${n}</li>`).join('');
+}
+
+
+init(); render();
+
+
+const C = mk(MODEL);
+const G = { ol: 'base' };
+const GBP0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+const GBP2 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const m0 = v => (v < -0.5 ? '−' : '') + GBP0.format(Math.abs(Math.round(v)));
+const m2 = v => (v < -0.005 ? '−' : '') + GBP2.format(Math.abs(v));
+const sg = v => (v > 0.5 ? '+' : '') + m0(v);
+const el = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); e.innerHTML = html; return e; };
+const PV = id => C.P(id, G.ol);
+
+/* ---------- shared form helpers ---------- */
+function slider(box, { id, label, min, max, step, value, fmt = v => v, onInput }) {
+  const f = el('div', { class: 'field' }, `<span>${label}</span><div class="slide"><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}"><input type="number" id="${id}-n" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}" style="border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--panel);color:var(--ink);font:inherit"></div>`);
+  box.appendChild(f);
+  const r = f.querySelector('input[type=range]'), n = f.querySelector('input[type=number]');
+  r.oninput = () => { n.value = r.value; onInput(+r.value); };
+  n.oninput = () => { const v = parseFloat(n.value); if (!isNaN(v)) { r.value = v; onInput(v); } };
+  return { set: v => { r.value = v; n.value = +(+v).toFixed(4); } };
+}
+function numberField(box, { id, label, value, step = 1, min = 0, onInput }) {
+  const f = el('label', { class: 'field' }, `<span>${label}</span><input type="number" id="${id}" value="${value}" step="${step}" min="${min}">`);
+  box.appendChild(f); const i = f.querySelector('input');
+  i.oninput = () => { const v = parseFloat(i.value); if (!isNaN(v)) onInput(v); };
+  return { set: v => { i.value = +(+v).toFixed(4); } };
+}
+function selectField(box, { id, label, options, value, onChange }) {
+  const f = el('label', { class: 'field' }, `<span>${label}</span><select id="${id}">${options.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`);
+  box.appendChild(f); const s = f.querySelector('select'); s.value = value; s.onchange = () => onChange(s.value);
+  return { set: v => { s.value = v; } };
+}
+function checkField(box, { id, label, value, onChange }) {
+  const f = el('label', { class: 'check' }, `<input type="checkbox" id="${id}" ${value ? 'checked' : ''}> ${label}`);
+  box.appendChild(f); const c = f.querySelector('input'); c.onchange = () => onChange(c.checked); return { set: v => { c.checked = v; } };
+}
+function segButtons(box, items, cur, onPick) {
+  box.innerHTML = '';
+  items.forEach(([v, t]) => { const b = el('button', { type: 'button', 'aria-pressed': String(v === cur) }, t); b.onclick = () => onPick(v); box.appendChild(b); });
+}
+function lines(rows) {
+  return '<dl class="lines">' + rows.map(r => r === null ? '<div class="sep"></div>' : `<div style="display:contents" class="${r[2] ? 'st' : ''}"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('') + '</dl>';
+}
+
+/* ---------- PLAN THE YEAR ---------- */
+const Y = { vol: null, ctl: {} };
+const YFIELDS = [['bk', 'Booked events (cart bookings)', 0, 80, 1], ['ba', 'Brand activation days', 0, 20, 1], ['hs', 'Hosted selling days', 0, 60, 1], ['ss', 'Sign & Sip workshops', 0, 30, 1], ['ps', 'Pour & Sign workshops', 0, 30, 1], ['em', 'Espresso martini evenings', 0, 12, 1]];
+function yDefaults() { return { bk: PV('Q01'), ba: PV('Q02'), hs: PV('Q03'), ss: PV('Q04'), ps: PV('Q05'), em: PV('Q06'), g2: PV('Q07'), g3: PV('Q08') }; }
+function yInit() {
+  const f = document.getElementById('y-form'); f.innerHTML = '<h2>Year 1 activity</h2>';
+  Y.vol = yDefaults();
+  YFIELDS.forEach(([k, lab, mn, mx, st]) => { Y.ctl[k] = slider(f, { id: 'y-' + k, label: lab, min: mn, max: mx, step: st, value: Y.vol[k], onInput: v => { Y.vol[k] = v; yRender(); } }); });
+  f.appendChild(el('h2', { style: 'margin-top:6px' }, 'Growth'));
+  Y.ctl.g2 = slider(f, { id: 'y-g2', label: 'Growth in Year 2 (%)', min: 0, max: 100, step: 5, value: Y.vol.g2 * 100, onInput: v => { Y.vol.g2 = v / 100; yRender(); } });
+  Y.ctl.g3 = slider(f, { id: 'y-g3', label: 'Growth in Year 3 (%)', min: 0, max: 100, step: 5, value: Y.vol.g3 * 100, onInput: v => { Y.vol.g3 = v / 100; yRender(); } });
+  const b = el('button', { type: 'button', class: 'btn' }, 'Back to the outlook’s figures'); b.onclick = () => { yReset(); }; f.appendChild(b);
+}
+function yReset() { Y.vol = yDefaults(); YFIELDS.forEach(([k]) => Y.ctl[k].set(Y.vol[k])); Y.ctl.g2.set(Y.vol.g2 * 100); Y.ctl.g3.set(Y.vol.g3 * 100); yRender(); }
+function yRender() {
+  const p = C.plan(Y.vol, G.ol), ys = p.yrs;
+  const mx = Math.max(1, ...ys.map(y => Math.abs(y.profit)));
+  document.getElementById('y-bars').innerHTML = ys.map((y, i) => `<div class="ybar"><span class="v">${m0(y.profit)}</span><span class="b ${y.profit < 0 ? 'neg' : ''}" style="height:${(Math.abs(y.profit) / mx * 85).toFixed(1)}%"></span><span class="lab">Year ${i + 1}</span></div>`).join('');
+  document.getElementById('y-badges').innerHTML = `<span class="badge ${p.pays ? 'g' : 'l'}">${p.pays ? '✓ Pays for itself every year' : '✗ Makes a loss in at least one year'}</span><span class="badge ${p.grows ? 'g' : 'l'}">${p.grows ? '✓ Profit grows every year' : '✗ Profit does not grow every year'}</span>`;
+  document.getElementById('y-sentence').textContent = `Fixed costs of ${m0(p.fixedY1)} a year are covered by about ${isFinite(p.breakEven) ? Math.round(p.breakEven) : 'no number of'} booked events on their own (each earns about ${m0(p.bkCon)} after its costs). Year 1 delivers about ${Math.round(ys[0].deafHours)} paid Deaf work hours.`;
+  const names = { bk: 'Booked events', ba: 'Brand activations', hs: 'Hosted selling days', ss: 'Sign & Sip', ps: 'Pour & Sign', em: 'Espresso martini' };
+  const row = (lab, f, st) => `<tr class="${st ? 'st' : ''}"><td>${lab}</td>${ys.map(y => `<td>${f(y)}</td>`).join('')}</tr>`;
+  document.getElementById('y-table').innerHTML = `<thead><tr><th></th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr></thead><tbody>` +
+    C.STREAMS.map(k => row(names[k], y => m0(y.byStream[k]))).join('') + row('Revenue', y => m0(y.rev), true) +
+    row('Staff', y => '−' + m0(y.staff)) + row('Coffee, milk, cups, ingredients', y => '−' + m0(y.drinks)) + row('Travel, card fees and other', y => '−' + m0(y.other + y.loyx)) +
+    row('Fixed costs (insurance, storage, kit, marketing, admin)', y => '−' + m0(y.fixed)) + row('Paid coordinator (Gary’s time)', y => '−' + m0(y.coord)) + row('Cart write-off and launch items', y => '−' + m0(y.dep + y.oneoff)) +
+    row('Profit before tax', y => m0(y.profit), true) + row('Deaf work hours', y => Math.round(y.deafHours).toLocaleString('en-GB')) + row('Coffees served', y => Math.round(y.cups).toLocaleString('en-GB')) + '</tbody>';
+}
+
+/* ---------- QUOTE ---------- */
+const Q = { product: 'cart', rate: 'Corporate', o: { tier: 'Standard', guests: 70, extraHours: 0, extraDrinks: 0, bsl: false, tasting: false, bags: 0, sleeves: false, travel: 0, lse: false, reclaim: true }, ss: 15, ps: 8, em: { guests: 40, perHead: 30 }, ba: { hours: 4, drinks: 240, markup: 90 } };
+const PRODUCTS = [['cart', 'Coffee cart'], ['ss', 'Sign & Sip workshop'], ['ps', 'Pour & Sign workshop'], ['em', 'Espresso martini evening'], ['ba', 'Brand activation day']];
+function qInit() {
+  segButtons(document.getElementById('q-products'), PRODUCTS, Q.product, v => { Q.product = v; qInit(); });
+  segButtons(document.getElementById('q-rates'), [['Community', 'Student society, charity or SU'], ['Corporate', 'Company, brand or LSE department']], Q.rate, v => { Q.rate = v; qInit(); });
+  const f = document.getElementById('q-form'); f.innerHTML = '';
+  if (Q.product === 'cart') {
+    f.appendChild(el('h2', {}, 'The booking'));
+    const tb = el('div', { class: 'seg', role: 'group', 'aria-label': 'Package' }); f.appendChild(tb);
+    segButtons(tb, [['Small', 'Small · 2 h · 60 drinks'], ['Standard', 'Standard · 2 h · 100 drinks'], ['Large', 'Large · 3 h · 200 drinks'], ['Pay-as-you-go', 'Pay-as-you-go']], Q.o.tier, v => { Q.o.tier = v; qInit(); });
+    if (Q.o.tier === 'Pay-as-you-go') slider(f, { id: 'q-guests', label: 'Guest drinks expected', min: 10, max: 200, step: 5, value: Q.o.guests, onInput: v => { Q.o.guests = v; qRender(); } });
+    slider(f, { id: 'q-xh', label: 'Extra hours of service (£175 each)', min: 0, max: 4, step: 1, value: Q.o.extraHours, onInput: v => { Q.o.extraHours = v; qRender(); } });
+    slider(f, { id: 'q-xd', label: 'Extra drinks on the tab (£3 each)', min: 0, max: 100, step: 10, value: Q.o.extraDrinks, onInput: v => { Q.o.extraDrinks = v; qRender(); } });
+    const g = el('div', { class: 'grid2' }); f.appendChild(g);
+    checkField(g, { id: 'q-bsl', label: 'Mini BSL moment (30 min)', value: Q.o.bsl, onChange: v => { Q.o.bsl = v; qRender(); } });
+    checkField(g, { id: 'q-tas', label: 'Coffee tasting (£200)', value: Q.o.tasting, onChange: v => { Q.o.tasting = v; qRender(); } });
+    checkField(g, { id: 'q-slv', label: 'Client-branded cup sleeves', value: Q.o.sleeves, onChange: v => { Q.o.sleeves = v; qRender(); } });
+    checkField(g, { id: 'q-lse', label: 'The client is LSE or LSESU', value: Q.o.lse, onChange: v => { Q.o.lse = v; qRender(); } });
+    checkField(g, { id: 'q-rec', label: 'The client can reclaim VAT', value: Q.o.reclaim, onChange: v => { Q.o.reclaim = v; qRender(); } });
+    numberField(f, { id: 'q-bags', label: 'ILC bean gift bags (£6 each)', value: Q.o.bags, onInput: v => { Q.o.bags = v; qRender(); } });
+    numberField(f, { id: 'q-tr', label: 'Extra travel outside central London, at cost (£)', value: Q.o.travel, step: 5, onInput: v => { Q.o.travel = v; qRender(); } });
+  } else if (Q.product === 'ss') {
+    f.appendChild(el('h2', {}, 'Sign & Sip: one hour, Deaf presenter, coffee for everyone'));
+    slider(f, { id: 'q-ss', label: 'Group size (15 included, £25 per extra person, up to 30)', min: 5, max: 30, step: 1, value: Q.ss, onInput: v => { Q.ss = v; qRender(); } });
+  } else if (Q.product === 'ps') {
+    f.appendChild(el('h2', {}, 'Pour & Sign: latte-art workshop with the BSL sign for each pour'));
+    slider(f, { id: 'q-ps', label: 'Guests (charged for at least 6)', min: 1, max: 12, step: 1, value: Q.ps, onInput: v => { Q.ps = v; qRender(); } });
+  } else if (Q.product === 'em') {
+    f.appendChild(el('h2', {}, 'Espresso martini evening: two baristas, about two cocktails a guest'));
+    slider(f, { id: 'q-emg', label: 'Guests', min: 10, max: 120, step: 5, value: Q.em.guests, onInput: v => { Q.em.guests = v; qRender(); } });
+    slider(f, { id: 'q-emp', label: 'Price per head (£)', min: 15, max: 50, step: 1, value: Q.em.perHead, onInput: v => { Q.em.perHead = v; qRender(); } });
+  } else {
+    f.appendChild(el('h2', {}, 'Brand activation day: the brand pays, guests drink free'));
+    slider(f, { id: 'q-bah', label: 'Service hours', min: 2, max: 8, step: 1, value: Q.ba.hours, onInput: v => { Q.ba.hours = v; qRender(); } });
+    slider(f, { id: 'q-bad', label: 'Free drinks served', min: 50, max: 500, step: 10, value: Q.ba.drinks, onInput: v => { Q.ba.drinks = v; qRender(); } });
+    slider(f, { id: 'q-bam', label: 'Mark-up on direct cost (%)', min: 30, max: 150, step: 5, value: Q.ba.markup, onInput: v => { Q.ba.markup = v; qRender(); } });
+  }
+  qRender();
+}
+function qRender() {
+  const sc = G.ol; let r, extra = [];
+  if (Q.product === 'cart') r = C.quoteCart({ ...Q.o, rate: Q.rate }, sc);
+  else if (Q.product === 'ss') r = C.quoteSS(Q.ss, sc);
+  else if (Q.product === 'ps') r = C.quotePS(Q.ps, Q.rate, sc);
+  else if (Q.product === 'em') r = C.quoteMartini(Q.em.guests, Q.em.perHead, sc);
+  else { const setup = C.P('B02', sc) - C.P('B01', sc); r = C.quoteBrand(Q.ba.hours, Q.ba.hours + setup, Q.ba.drinks, Q.ba.markup / 100, sc); }
+  const vat = r.quote * C.P('P03', sc), keep = r.quote - r.floor;
+  const parts = r.parts ? r.parts.filter(p => p[1] > 0.5).map(p => [p[0], m0(p[1])]) : [];
+  const out = document.getElementById('q-out');
+  let flags = (r.flags || []).map(([k, t]) => `<p class="flag ${k}">${t}</p>`).join('');
+  if (!r.flags && keep < 0) flags += '<p class="flag bad">Below the price floor: do not quote this.</p>';
+  if (r.kind === 'ba') flags += `<p class="flag ${r.capOk ? 'info' : 'warn'}">${r.capOk ? 'Two baristas can make these drinks in the time.' : 'Too many drinks for two baristas in this time: add hours.'} The day rate is ${r.market}.</p>`;
+  if (r.kind === 'ps' && Q.ps > 8) flags += '<p class="flag warn">More than 8 guests usually needs a second session or another barista.</p>';
+  const head = r.kind === 'cart' ? `${Q.o.tier} cart booking` : PRODUCTS.find(p => p[0] === Q.product)[1];
+  out.innerHTML = `<span class="ctx">${head}, ${Q.rate === 'Corporate' ? 'corporate' : 'community'} client</span>
+    <div class="out-big">${m0(r.quote)} <span class="muted" style="font:600 1rem 'Public Sans',sans-serif">+ VAT</span></div>
+    <p class="sentence">${m0(r.quote + vat)} including VAT. ILC keeps <b class="${keep >= 0 ? '' : ''}" style="color:var(${keep >= 0 ? '--gain' : '--loss'})">${m0(keep)}</b> after the costs of delivering it.</p>
+    ${lines([...parts, ...(parts.length ? [null] : []), ['Quote (ex VAT)', m0(r.quote), true], ['VAT (20%)', m0(vat)], ['Quote including VAT', m0(r.quote + vat)], ...(r.kind === 'cart' ? [['What it really costs the client', m0(r.clientCost)]] : []), null,
+      ...r.costs.filter(c => c[1] > 0.5).map(c => [c[0], '−' + m0(c[1])]), ['Price floor (what it costs ILC)', m0(r.floor), true], ['ILC keeps', m0(keep), true], null,
+      ['Paid Deaf work hours', (+r.deafHours).toFixed(1).replace('.0', '')], ...(r.kind === 'cart' ? [['Team', r.team], ['Cancellation fee within 7 days', m0(r.cancel)]] : []), ...(r.kind === 'ba' ? [['Price per service hour', m0(r.perHour)]] : [])])}
+    ${flags}`;
+}
+
+/* ---------- DEALS ---------- */
+function dealPresets() {
+  const sc = G.ol, ba = C.quoteBrand(C.P('B01', sc), C.P('B02', sc), C.P('B03', sc), C.P('B04', sc), sc);
+  const h8 = C.P('H08', sc), h7 = C.P('H07', sc);
+  return [
+    ['Booked Standard, community rate', 'Student society or SU', { fee: C.P('T06', sc), minimum: 0, share: 0, rent: 0, guests: 0, free: C.P('T08', sc), paid: C.P('T10', sc), team: 'b', transport: C.P('T25', sc) }],
+    ['Booked Standard, corporate rate', 'Company or LSE department', { fee: C.P('T07', sc), minimum: 0, share: 0, rent: 0, guests: 0, free: C.P('T08', sc), paid: C.P('T10', sc), team: 'b', transport: C.P('T25', sc) }],
+    ['Pay-as-you-go (community)', 'Guests pay; client tops up to £450', { fee: 0, minimum: C.P('T01', sc), share: 0, rent: 0, guests: C.P('T16', sc), free: 0, paid: C.P('T10', sc), team: 'b', transport: C.P('T25', sc) }],
+    ['Selling day: host pays a fee', 'Host fee plus student sales', { fee: C.P('H01', sc) * (1 - C.P('H10', sc) * C.P('H09', sc)), minimum: 0, share: C.P('H14', sc), rent: C.P('H15', sc), guests: h8, free: 0, paid: h7, team: 'b', transport: C.P('T25', sc) }],
+    ['Selling day: host guarantees sales', 'Students pay; host tops up to £600', { fee: 0, minimum: C.P('H02', sc), share: C.P('H14', sc), rent: C.P('H15', sc), guests: h8, free: 0, paid: h7, team: 'b', transport: C.P('T25', sc) }],
+    ['Selling day: sponsor makes coffee £2', 'Sponsor pays the rest plus a fee', { fee: C.P('H04', sc), minimum: 0, share: C.P('H14', sc), rent: C.P('H15', sc), guests: h8 * C.P('H05', sc), free: 0, paid: h7, team: 'b', transport: C.P('T25', sc) }],
+    ['Brand activation day', 'Brand pays a day rate', { fee: ba.quote, minimum: 0, share: 0, rent: 0, guests: 0, free: C.P('B03', sc), paid: C.P('B02', sc), team: 'a', transport: C.P('T25', sc) }],
+    ['Selling day with no help', 'Students only', { fee: 0, minimum: 0, share: C.P('H14', sc), rent: C.P('H15', sc), guests: h8, free: 0, paid: h7, team: 'b', transport: C.P('T25', sc) }],
+    ['Trading pitch with a 17.5% sales share', 'Students only; host takes a share', { fee: 0, minimum: 0, share: 0.175, rent: 0, guests: 120, free: 0, paid: 6.25, team: 'b', transport: C.P('T25', sc) }]
+  ];
+}
+const D = { sel: 3, t: null, ctl: {} };
+function dInit() {
+  const pr = dealPresets(); D.t = { ...pr[D.sel][2] };
+  const f = document.getElementById('d-form'); f.innerHTML = '<h2>Terms of the deal</h2>';
+  const F = [['fee', 'Fixed fee paid to ILC (£)', 10], ['minimum', 'Sales guaranteed by the host (£, 0 = none)', 25], ['share', 'Share of ILC’s sales paid to the host (%)', 1, 100], ['rent', 'Rent paid to the host for the day (£)', 5], ['guests', 'Drinks sold to guests or students', 5], ['free', 'Free drinks paid for by the client', 10], ['paid', 'Paid hours per person (incl. set-up)', 0.5], ['transport', 'Travel (£)', 5]];
+  const g = el('div', { class: 'grid2' }); f.appendChild(g);
+  F.forEach(([k, lab, st, sc = 1]) => { D.ctl[k] = numberField(g, { id: 'd-' + k, label: lab, value: +(D.t[k] * sc).toFixed(2), step: st, onInput: v => { D.t[k] = v / sc; dRender(false); } }); });
+  D.ctl.team = selectField(f, { id: 'd-team', label: 'Team', options: [['b', 'Deaf barista + student helper'], ['a', 'Two baristas']], value: D.t.team, onChange: v => { D.t.team = v; dRender(false); } });
+  dRender(true);
+}
+function dRender() {
+  const pr = dealPresets();
+  const rows = pr.map(([n, who, t], i) => ({ i, n, who, r: C.deal(t, G.ol) }));
+  document.getElementById('d-table').innerHTML = '<thead><tr><th>Deal</th><th style="text-align:left">Who pays</th><th>ILC revenue</th><th>ILC costs</th><th>ILC result</th></tr></thead><tbody>' +
+    rows.map(x => `<tr class="click ${x.i === D.sel ? 'sel' : ''}" data-i="${x.i}" tabindex="0"><td>${x.n}</td><td style="text-align:left;color:var(--muted)">${x.who}</td><td>${m0(x.r.revenue)}</td><td>${m0(x.r.staff + x.r.drinks + x.r.host + x.r.transport)}</td><td style="font-weight:700;color:var(${x.r.result >= 0 ? '--gain' : '--loss'})">${m0(x.r.result)}</td></tr>`).join('') + '</tbody>';
+  document.querySelectorAll('#d-table tr.click').forEach(tr => { const go = () => { D.sel = +tr.dataset.i; dInit(); }; tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
+  const r = C.deal(D.t, G.ol);
+  document.getElementById('d-out').innerHTML = `<span class="ctx">${pr[D.sel][0]} (your terms)</span><div class="out-big ${r.result >= 0 ? 'g' : 'l'}">${sg(r.result)}</div><p class="sentence">${r.verdict}. ${r.result < 0 ? 'The cart would lose money on this day.' : 'This is what ILC keeps for the day after staff, coffee, travel and the host’s share.'}</p>` +
+    lines([['Coffee sales (ex VAT)', m0(r.sales)], ['ILC revenue (fee + higher of sales and guarantee)', m0(r.revenue), true], ['Staff', '−' + m0(r.staff)], ['Coffee, milk, cups, card fees, loyalty', '−' + m0(r.drinks)], ['Host’s share and rent', '−' + m0(r.host)], ['Travel', '−' + m0(r.transport)], null, ['ILC result for the day', m0(r.result), true]]);
+}
+
+/* ---------- STAFF AND PLACEMENTS ---------- */
+const SF = { wage: 15.45, helperWage: 15.45, hoursB: 1500, hoursH: 495, freelance: false, ea: false, presenter: 19.81 };
+const PL = { charge: 23, perWeek: 30, weeks: 46 };
+function sInit() {
+  const f = document.getElementById('s-form'); f.innerHTML = '<h2>Pay and hours</h2>';
+  selectField(f, { id: 's-wage', label: 'Barista wage per hour', options: [['15.45', 'London Living Wage: £15.45 (required on LSE sites)'], ['13.21', 'National Living Wage from April 2027: £13.21'], ['12.71', 'National Living Wage now: £12.71']], value: String(SF.wage), onChange: v => { SF.wage = +v; sRender(); } });
+  selectField(f, { id: 's-hwage', label: 'Student helper wage per hour', options: [['15.45', 'London Living Wage: £15.45'], ['10.85', 'Minimum for 18–20s: £10.85']], value: String(SF.helperWage), onChange: v => { SF.helperWage = +v; sRender(); } });
+  const g = el('div', { class: 'grid2' }); f.appendChild(g);
+  numberField(g, { id: 's-hb', label: 'Barista hours a year', value: SF.hoursB, step: 50, onInput: v => { SF.hoursB = Math.max(1, v); sRender(); } });
+  numberField(g, { id: 's-hh', label: 'Helper hours a year', value: SF.hoursH, step: 25, onInput: v => { SF.hoursH = Math.max(1, v); sRender(); } });
+  checkField(f, { id: 's-free', label: 'Freelance instead of employed (not recommended: likely to count as workers in law)', value: SF.freelance, onChange: v => { SF.freelance = v; sRender(); } });
+  checkField(f, { id: 's-ea', label: 'ILC claims the Employment Allowance (covers employer National Insurance)', value: SF.ea, onChange: v => { SF.ea = v; sRender(); } });
+  const p = document.getElementById('p-form'); p.innerHTML = '<h2>Placing a Deaf barista with a host</h2><p class="muted">Like ILC’s WeWork placements: the host pays ILC by the hour and ILC employs the barista.</p>';
+  slider(p, { id: 'p-ch', label: 'Charge to the host per hour (£, ex VAT)', min: 15, max: 35, step: 0.5, value: PL.charge, onInput: v => { PL.charge = v; sRender(); } });
+  slider(p, { id: 'p-hw', label: 'Hours a week', min: 4, max: 40, step: 1, value: PL.perWeek, onInput: v => { PL.perWeek = v; sRender(); } });
+  slider(p, { id: 'p-wk', label: 'Weeks a year', min: 10, max: 52, step: 1, value: PL.weeks, onInput: v => { PL.weeks = v; sRender(); } });
+  sRender();
+}
+function sRender() {
+  const s = C.staffCost({ ...SF, presenter: C.P('S17', G.ol) });
+  const b = s.barista, h = s.helper;
+  document.getElementById('s-out').innerHTML = `<span class="ctx">Cost to ILC per hour worked</span><div class="out-big">${m2(b.perHour)}</div><p class="sentence">A barista paid ${m2(SF.wage)} an hour really costs ILC ${m2(b.perHour)} an hour worked.</p>` +
+    lines([['Barista: pay incl. holiday, a year', m0(b.gross)], ['Employer National Insurance', m0(b.ni)], ['Employer pension', m0(b.pen)], ['Barista cost per hour', m2(b.perHour), true], ['Student helper cost per hour', m2(h.perHour), true], null,
+      ['Deaf barista + student helper, per hour', m2(s.teamB), true], ['Two baristas, per hour', m2(s.teamA)], ['Workshop team with Deaf presenter, per hour', m2(s.teamC)]]);
+  const pl = C.placement({ ...PL, cost: b.perHour }, G.ol);
+  const cap = C.P('LS03', G.ol) * (C.P('LS04', G.ol) + C.plan(Y.vol || yDefaults(), G.ol).yrs[0].rev);
+  document.getElementById('p-out').innerHTML = `<span class="ctx">What one placed barista earns ILC</span><div class="out-big ${pl.annual >= 0 ? 'g' : 'l'}">${m0(pl.annual)} <span class="muted" style="font:600 1rem 'Public Sans',sans-serif">a year</span></div>` +
+    lines([['Margin per hour', m2(pl.margin)], ['Hours a year', Math.round(pl.hours).toLocaleString('en-GB')], ['Deaf full-time jobs created', pl.fte.toFixed(2)], ['Charge to the host a year', m0(pl.hostCharge)], null, ['Within LSE’s rule that a supplier earns no more than 30% of its turnover from LSE?', pl.hostCharge <= cap ? '✓ Yes' : '✗ Needs an exemption']]) +
+    `<p class="flag info">Placements create far more Deaf work hours than the cart: ${Math.round(pl.hours).toLocaleString('en-GB')} hours a year from one placement.</p>`;
+}
+
+/* ---------- START-UP MONEY ---------- */
+const U = { route: 'Free-on-loan', wc: null };
+function uInit() {
+  const f = document.getElementById('u-form'); f.innerHTML = '<h2>How ILC gets a cart and machine</h2>';
+  const sb = el('div', { class: 'seg', role: 'group', 'aria-label': 'Cart route' }); f.appendChild(sb);
+  segButtons(sb, [['Free-on-loan', 'Machine on loan from a roaster'], ['Lease', 'Lease the machine'], ['Buy', 'Buy everything']], U.route, v => { U.route = v; uInit(); });
+  if (U.wc === null) U.wc = Math.max(0, MODEL.fundNeedBase - MODEL.launch[1]);
+  numberField(f, { id: 'u-wc', label: 'Cash buffer for slow months and late payers (£)', value: Math.round(U.wc), step: 50, onInput: v => { U.wc = v; uRender(); } });
+  f.appendChild(el('p', { class: 'muted' }, 'With a machine on loan, the roaster supplies the machine and some beans for a monthly fee. Leasing spreads the machine’s cost. Buying costs most up front but nothing after.'));
+  uRender();
+}
+function uRender() {
+  const u = C.startup(U.route, G.ol, U.wc);
+  document.getElementById('u-out').innerHTML = `<span class="ctx">Money needed before the first sale</span><div class="out-big">${m0(u.total)}</div>` +
+    lines([...u.parts.map(p => [p[0], m0(p[1])]), ['Launch costs', m0(u.launch), true], ['Cash buffer', m0(u.wc)], ['Total to raise', m0(u.total), true], null,
+      ['Yearly machine payments', m0(u.yearly)], ['Yearly write-off of kit (accounts only)', m0(u.writeOff)], null,
+      ['Three-year cost: machine on loan', m0(u.three['Free-on-loan'])], ['Three-year cost: lease', m0(u.three.Lease)], ['Three-year cost: buy', m0(u.three.Buy)]]);
+  const notes = { 'ILC\'s own cash': 'Shows commitment first; cheapest money', 'Free-on-loan machine (avoids buying)': 'Saving against buying the kit', 'Host funding for Deaf hours': 'Ask hosts with inclusion budgets', 'Sponsorship per year': 'Brands already paying for activations', 'Crowdfunding (one-off)': 'Raises money and awareness together', 'Match funding on crowdfunding (one-off)': 'Some funders double what the crowd gives', 'Grants per year': 'Most need a CIC or charity arm', 'Hiring incentive (Youth Jobs Grant)': 'For hiring young people', 'In-kind product from partners': 'Milk or coffee from partners' };
+  const i = { worst: 1, base: 2, best: 3 }[G.ol];
+  document.getElementById('u-sources').innerHTML = '<thead><tr><th>Source</th><th>Amount in this outlook</th><th style="text-align:left">Why</th></tr></thead><tbody>' +
+    MODEL.sources.map(s => `<tr><td>${s[0]}</td><td>${m0(+s[i] || 0)}</td><td style="text-align:left;color:var(--muted);white-space:normal">${notes[s[0]] || ''}</td></tr>`).join('') + '</tbody>';
+}
+
+/* ---------- HOME + ROUTING + OUTLOOK ---------- */
+function hRender() {
+  const p = C.plan(yDefaults(), G.ol), u = C.startup(G.ol === 'worst' ? 'Lease' : 'Free-on-loan', G.ol, Math.max(0, MODEL.fundNeedBase - MODEL.launch[1]));
+  document.getElementById('h-profit').textContent = m0(p.yrs[0].profit);
+  document.getElementById('h-profit').style.color = p.yrs[0].profit >= 0 ? '#FFFFFF' : '#FFB4A6';
+  document.getElementById('h-profit-lab').textContent = `Profit in Year 1 (${m0(p.yrs[1].profit)} in Year 2, ${m0(p.yrs[2].profit)} in Year 3)`;
+  document.getElementById('h-be').textContent = isFinite(p.breakEven) ? Math.round(p.breakEven) : '—';
+  document.getElementById('h-fund').textContent = m0(u.total);
+}
+function setOutlook(sc) {
+  G.ol = sc;
+  document.querySelectorAll('[data-ol]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ol === sc)));
+  hRender(); yReset(); qRender(); dInit(); sRender(); uRender();
+  if (typeof S !== 'undefined') { S.sc = sc; S.a = { ...DATA.presets[sc] }; S.prev = null; buildAdv(); render(); }
+}
+const VIEWS = ['home', 'year', 'quote', 'selling', 'deals', 'staff', 'startup', 'guide'];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  document.querySelectorAll('[data-view]').forEach(s => { s.hidden = s.dataset.view !== v; });
+  document.querySelectorAll('.appbar nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+}
+document.querySelectorAll('[data-ol]').forEach(b => b.onclick = () => setOutlook(b.dataset.ol));
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+yInit(); qInit(); dInit(); sInit(); uInit(); route(); setOutlook('base');
+</script>
+</body>
+</html>
