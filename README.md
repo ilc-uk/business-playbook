@@ -1,3 +1,5 @@
+**Automatic online saving:** follow `CLOUD_SETUP.md` once (about 10 minutes, free).
+
 **Start here:** `SPEC.md` describes the whole product; `HANDOFF_PROMPT.md` is a ready-to-paste brief for another AI.
 
 # I Love Coffee · Campus cart planner
