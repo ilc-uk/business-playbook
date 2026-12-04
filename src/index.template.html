@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I Love Coffee · Campus cart planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>{{STYLES}}</style>
+</head>
+<body>
+<div class="boot" id="boot" role="status" aria-live="polite"><div class="boot-in"><span class="boot-logo" role="img" aria-label="I Love Coffee"></span><span class="boot-bar" aria-hidden="true"><i></i></span><small id="boot-msg">Loading the financial model…</small></div></div>
+<div class="app" id="app">
+<aside class="side" id="side" aria-label="Main menu">
+  <a class="ws" href="#home" aria-label="I Love Coffee campus cart planner, overview"><span class="mark" aria-hidden="true"></span></a>
+  <nav aria-label="Tools"><span class="nav-pill" id="nav-pill" aria-hidden="true"></span><a href="#home" data-k="home"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Overview</span></a><a href="#assist" data-k="assist"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6"/></svg><span>Assistant</span></a><div class="nav-group">Plan</div><a href="#year" data-k="year"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7.5 16.5l3-3 2.5 2 3.5-4"/></svg><span>Plan the year</span></a><a href="#money" data-k="money"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M4 15l4-4 4 3 7-7"/><path d="M15 7h4v4"/></svg><span>Cash flow and statements</span></a><a href="#risk" data-k="risk"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16"/><path d="M12 7H5M12 11h-4M12 15h6M12 19h3"/></svg><span>What matters most</span></a><a href="#selling" data-k="selling"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>Selling days</span></a><div class="nav-group">Sell</div><a href="#quote" data-k="quote"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg><span>Quote a booking</span></a><a href="#deals" data-k="deals"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 20h14"/><path d="M5 8h14"/><path d="M5 8l-2.5 6a3 3 0 0 0 5 0z"/><path d="M19 8l-2.5 6a3 3 0 0 0 5 0z"/></svg><span>Compare deals</span></a><div class="nav-group">Run</div><a href="#staff" data-k="staff"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.5 14.2a4.5 4.5 0 0 1 5.5 4.3"/></svg><span>Staff and placements</span></a><a href="#startup" data-k="startup"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.5 2.5 5 6 4.5 10.5H7.5C7 9.5 8.5 6 12 3.5z"/><circle cx="12" cy="9.5" r="1.6"/><path d="M7.5 14 5 17.5h4M16.5 14l2.5 3.5h-4M10 18.5h4l-.5 2h-3z"/></svg><span>Start-up money</span></a><div class="nav-group">Reference</div><a href="#inputs" data-k="inputs"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span>Financial model</span></a><a href="#guide" data-k="guide"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg><span>How it works</span></a></nav>
+  <div class="side-foot"><div class="cloud-row" id="cloud-row" hidden></div><div class="ov-note" id="ov-note" hidden><span></span> <button type="button" id="ov-reset">Reset all</button></div><div class="theme-row"><span>Appearance</span><span class="theme-seg" role="group" aria-label="Appearance"><button type="button" data-theme-set="light">Light</button><button type="button" data-theme-set="dark">Dark</button></span></div><button type="button" class="search" id="tour-btn"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg><span>Take the tour</span></button><button type="button" class="search" id="open-cmdk"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Jump to</span><kbd id="kbd-hint">⌘K</kbd></button><span class="live"><i aria-hidden="true"></i>Live financial model</span><span class="ver">Version {{BUILD}}</span><span>Runs the team’s financial model live: every input and all 5,140 formulas. Footfall counted at the LSE Library plaza, 26 Nov–2 Dec 2026. Figures exclude VAT unless marked.</span></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="main-col">
+  <div class="mobile-bar"><button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="side" aria-expanded="false"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="mark" aria-hidden="true"></span><span class="hi-gary">Hi, Gary</span></div>
+  <main class="content"><div class="wrap">
+  <div class="hello-row"><span class="hi-gary">Hi, Gary</span></div>
+  <!-- HOME -->
+  <section data-view="home">
+    <div class="page-head"><div class="ph-text"><h1 id="o-greet">Good afternoon, Gary</h1><p>How the campus coffee cart looks in the selected scenario. Click a scenario card to switch.</p></div><div class="actions"><button type="button" class="btn primary" id="sum-btn">Business summary (PDF)</button></div></div>
+    <h2 class="sec-h"><span class="sec-n">1</span>Choose a scenario<small>Click a card: every page switches</small></h2>
+    <div class="scn-cards" id="o-scn"></div>
+    <h2 class="sec-h"><span class="sec-n">2</span>This scenario at a glance</h2>
+    <div class="ov-top"><div class="hero" id="o-hero"></div><div class="tiles2" id="o-kpis"></div></div>
+    <h2 class="sec-h"><span class="sec-n">3</span>Where the money comes from, and what to do next</h2>
+    <div class="ov-bot">
+      <div class="card"><div class="card-h"><h2>Revenue by stream</h2><span class="sub">Three years, selected scenario</span></div><div class="chart" id="o-chart"></div><div class="legend" id="o-legend"></div></div>
+      <div class="card"><div class="card-h"><h2>Quick actions</h2></div><div class="qa">
+        <a href="#quote" class="c-sell"><span class="t-ico"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2z"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/></svg></span><span><b>Quote a booking</b><small>Email it or save it as a PDF</small></span><span class="go">›</span></a>
+        <a href="#year" class="c-plan"><span class="t-ico"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M7.5 16.5l3-3 2.5 2 3.5-4"/></svg></span><span><b>Plan the year</b><small>Change bookings and growth</small></span><span class="go">›</span></a>
+        <a href="#selling" class="c-plan"><span class="t-ico"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span><b>Best selling hours</b><small>By weekday and deal</small></span><span class="go">›</span></a>
+        <a href="#deals" class="c-sell"><span class="t-ico"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 20h14"/><path d="M5 8h14"/><path d="M5 8l-2.5 6a3 3 0 0 0 5 0z"/><path d="M19 8l-2.5 6a3 3 0 0 0 5 0z"/></svg></span><span><b>Compare deals</b><small>What each arrangement earns</small></span><span class="go">›</span></a>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- PLAN THE YEAR -->
+  <section data-view="year" hidden>
+    <div class="view-head"><div class="vh-title"><h1>Plan the year</h1></div><p>Pick a scenario, then change any number in “Your plan”. Results update across the page.</p></div>
+    <h2 class="sec-h"><span class="sec-n">1</span>Pick a scenario<small>Its numbers are the starting point</small></h2>
+    <div class="scn-cards" id="y-scn"></div>
+    <h2 class="sec-h"><span class="sec-n">2</span>Adjust your plan<small>Use − and + to change a number</small></h2>
+    <div class="card ctlbar" id="y-ctl" aria-label="Quick controls"></div>
+    <div class="tiles4 y-res" id="y-res" aria-live="polite"></div>
+    <h2 class="sec-h"><span class="sec-n">3</span>Your plan in detail, and the results</h2>
+    <div class="plan-grid">
+      <div class="card pcard"><div class="card-h"><h2>Your plan against the three scenarios</h2><span class="sub">Bars: how far each assumption can move profit</span></div><table class="ptab" id="y-tab"></table></div>
+      <div class="stack"><div class="card"><div class="card-h"><h2>Profit and loss</h2><button type="button" class="btn" id="y-reset">Reset to scenario</button></div><div style="overflow-x:auto"><table class="cmp" id="y-pl"></table></div></div></div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section data-view="money" hidden>
+    <div class="view-head"><div class="vh-title"><h1>Cash flow and statements</h1></div><p>Cash month by month for the first three years, and the income statement, balance sheet and cash flow statement, straight from the financial model.</p></div>
+    <h2 class="sec-h"><span class="sec-n">1</span>Cash over the first three years<small>Includes launch costs and customers who pay 30 days later</small></h2>
+    <div class="tiles4" id="m-kpis"></div>
+    <div class="card"><div class="card-h"><h2>Cash in the bank, month by month</h2><span class="sub" id="m-sub"></span></div><div class="m-read"><span class="bigstep"><button type="button" id="m-prev" aria-label="Previous month">−</button><output id="m-mon"></output><button type="button" id="m-next" aria-label="Next month">+</button></span><div class="m-vals" id="m-vals" aria-live="polite"></div></div><div class="chart m-chart" id="m-chart"></div>
+      <div class="legend"><span><i style="background:var(--c-home)"></i>Cash in the bank (cumulative)</span><span><i style="background:#10B981"></i>Month with more cash in than out</span><span><i style="background:#EF4444"></i>Month with more cash out than in</span></div></div>
+    <h2 class="sec-h"><span class="sec-n">2</span>Financial statements<small>Launch, Year 1, Year 2, Year 3</small></h2>
+    <div class="card"><div class="fs-bar"><div class="seg" role="tablist" id="m-tabs"></div><div class="actions"><button type="button" class="btn" id="m-xls">Download Excel model</button><button type="button" class="btn" id="m-copy">Copy table for slides</button><button type="button" class="btn primary" id="m-pdf">Save as PDF</button></div></div>
+      <div style="overflow-x:auto"><table class="fs" id="m-table"></table></div><p class="sub" id="m-note" style="margin-top:10px"></p></div>
+  </section>
+
+  <section data-view="quote" hidden>
+    <div class="page-head"><div class="ph-text"><h1>Quote a booking</h1><p>Build the quote in four steps. The document updates as you go, ready to send by email or save as a PDF.</p></div></div>
+    <div class="qgrid">
+      <div class="qbuild" id="qb"></div>
+      <aside class="qside" aria-label="Quote document">
+        <div class="qactions">
+          <button type="button" class="btn primary" id="q-copy"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>Copy email</button>
+          <button type="button" class="btn" id="q-mail"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Open email</button>
+          <button type="button" class="btn" id="q-pdf"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/><path d="M9.5 13h5M9.5 16.5h5"/></svg>Save as PDF</button>
+        </div>
+        <div class="doc" id="qdoc"></div>
+
+        <div class="internal" id="qint"></div>
+      </aside>
+    </div>
+    <div class="copy-buf" id="copy-buf" aria-hidden="true"></div>
+  </section>
+
+  <!-- SELLING DAYS -->
+  <section data-view="risk" hidden>
+    <div class="view-head"><div class="vh-title"><h1>What matters most</h1></div><p>Which assumptions move profit the most, and how safe break-even is. Every bar is worked out by the live financial model.</p></div>
+    <h2 class="sec-h"><span class="sec-n">1</span>What moves profit most<small>Each assumption set to its Cautious and Optimistic value, one at a time</small></h2>
+    <div class="card"><div class="fs-bar"><div class="seg" id="r-metric"></div><span class="sub" id="r-base"></span></div><div class="tor" id="r-tor"></div></div>
+    <h2 class="sec-h"><span class="sec-n">2</span>Break-even explorer</h2>
+    <div class="tiles4" id="r-kpis" data-nocount></div>
+    <div class="card"><div class="card-h"><h2>If this changed by 10%, break-even would be…</h2><span class="sub">Booked events a year needed to cover fixed costs</span></div><div style="overflow-x:auto"><table class="fs" id="r-be"></table></div></div>
+  </section>
+
+  <section data-view="selling" hidden>
+<header class="intro">
+    <div class="vh-title"><span class="vh-ico"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><h1>Selling days: when should the cart open?</h1></div>
+    <p>Roaming Roast by ILC at the LSE Library plaza. Pick a day and who pays, drag the opening hours, and the result updates straight away. The table below shows the best hours for every day. Based on people our team counted at the plaza, November–December 2026.</p>
+  </header>
+
+  <section class="panel tabs" aria-label="Day and who pays">
+    <div class="tabrow"><span id="day-lab">Day</span><div class="seg" id="pl-days" role="group" aria-labelledby="day-lab"></div></div>
+    <div class="tabrow"><span id="deal-lab">Who pays</span><div class="seg" id="pl-deals" role="group" aria-labelledby="deal-lab"></div></div>
+  </section>
+
+  <div class="main">
+    <section class="panel" aria-labelledby="hours-title">
+      <div class="chart-head">
+        <h2 id="hours-title" class="hrs"><span id="hrs-text">11am–3pm</span><small id="hrs-len">4 hours</small></h2>
+        <span class="ctx">Drag the two handles under the chart</span>
+      </div>
+      <div class="chart-scroll"><div class="chart-inner">
+        <div class="bars" id="bars" role="img" aria-label="Coffees sold each hour"></div>
+        <div class="use-plan"><button type="button" class="btn primary" id="sd-plan">Use this selling day in my year plan</button><span class="sub">Sets the hosted days in the plan to this day, these hours and this deal.</span></div>
+        <div class="hstep" role="group" aria-label="Opening hours"><span class="hl">Opens</span><span class="bigstep"><button type="button" id="o-minus" aria-label="Open one hour earlier">−</button><output id="o-val"></output><button type="button" id="o-plus" aria-label="Open one hour later">+</button></span><span class="hl">Closes</span><span class="bigstep"><button type="button" id="c-minus" aria-label="Close one hour earlier">−</button><output id="c-val"></output><button type="button" id="c-plus" aria-label="Close one hour later">+</button></span></div>
+        <div class="range">
+          <div class="track"></div><div class="sel" id="sel"></div>
+          <input type="range" id="r-open" min="8" max="19" step="1" value="11" aria-label="Opening time">
+          <input type="range" id="r-close" min="8" max="19" step="1" value="15" aria-label="Closing time">
+        </div>
+        <div class="xl" id="xl" aria-hidden="true"></div>
+      </div></div>
+      <div class="key"><span><i style="background:var(--open)"></i>Open</span><span><i style="background:var(--closed)"></i>Closed (what it could sell)</span><span><i class="dash"></i>Coffees an hour that pay the two staff</span></div>
+      <div class="chips" id="chips" aria-label="Quick picks"></div>
+      <p class="insight" id="insight" aria-live="polite"></p>
+    </section>
+
+    <section class="panel result" aria-labelledby="res-title" aria-live="polite">
+      <h2 id="res-title" class="ctx" style="font-family:inherit;font-size:.9rem;font-weight:600"></h2>
+      <div class="bigrow"><span class="big" id="big"></span><span class="delta" id="delta" hidden></span></div>
+      <p class="sentence" id="sentence"></p>
+      <div class="money" id="money"></div>
+      <div class="facts" id="facts"></div>
+      <div class="be" id="be"></div>
+      <div class="tries" id="tries"></div>
+    </section>
+  </div>
+
+  <section class="panel best" aria-labelledby="best-title">
+    <div class="best-head">
+      <div><h2 id="best-title">Best hours for every day</h2><p>Each box is the most profitable opening time for that day and payment option. Click a box to see it above.</p></div>
+      <div class="lenrow"><span id="len-lab">Opening length</span><div class="seg" id="lens" role="group" aria-labelledby="len-lab"></div></div>
+    </div>
+    <div class="tblwrap"><table class="matrix"><thead id="mhead"></thead><tbody id="mbody"></tbody></table></div>
+    <ul class="notes" id="notes"></ul>
+  </section>
+
+  <details class="panel">
+    <summary>Change the assumptions</summary>
+    <div class="adv" id="adv"></div>
+    <p style="margin-top:12px"><button type="button" class="btn" id="reset">Back to the outlook’s figures</button></p>
+  </details>
+
+  <details class="panel">
+    <summary>How we worked this out</summary>
+    <div class="method">
+      <p><strong>People passing are real counts.</strong> Our team counted everyone going into the LSE Library, coming out, and walking past the plaza in nine short slots between 26 November and 2 December 2026: 6,666 people in 255 minutes. For a chosen weekday, hours counted that day use that day’s count; other hours use the average day, scaled up or down by how busy that weekday was compared with other days at the same time. Hours nobody counted are filled in (3–6pm) or estimated from the 10am count (8–10am).</p>
+      <p><strong>Weekdays.</strong> Each weekday had only one to three counts, so treat day differences as a guide. Tuesday and Thursday show as an average day because their counts were the only ones taken at those times, so there was nothing to compare them with.</p>
+      <p><strong>How many of them buy is an estimate.</strong> We have no real sales yet, so we used UK coffee benchmarks: about 1 in 100 people walking past, 1 in 50 people leaving the library on a break, and fewer people heading in to study. As a check, about 1 in 18 people passing stopped at our sign during the trial; the expected case assumes roughly one in five of them would buy.</p>
+      <p><strong>Costs</strong> come from our financial model: coffee, milk and cups, card fees and loyalty cards; two staff on the London Living Wage with holiday pay, National Insurance and pension, plus two hours to set up and pack down; and £50 travel. Coffees cost £2.80 with milk or £2.50 black. Money figures exclude VAT.</p>
+      <div style="overflow-x:auto"><table class="plain"><thead><tr><th>Hour</th><th>How we know</th><th class="rr">Going in</th><th class="rr">Coming out</th><th class="rr">Walking past</th><th class="rr">Coffees</th></tr></thead><tbody id="prof"></tbody></table></div>
+      <div style="overflow-x:auto"><table class="plain"><thead><tr><th>Count</th><th>Day</th><th>Date</th><th>Start</th><th class="rr">Minutes</th><th class="rr">Going in</th><th class="rr">Coming out</th><th class="rr">Walking past</th></tr></thead><tbody id="slots"></tbody></table></div>
+      <ul>
+        <li><a href="https://www.coffeeforums.co.uk/threads/footfall-conversion.31884/" target="_blank" rel="noopener">Coffee Forums UK: how many passers-by buy</a></li>
+        <li><a href="https://www.vendingmachinesunlimited.com/business-finance/minimum-foot-traffic-numbers-that-make-vending-locations-profitable/" target="_blank" rel="noopener">Vending Machines Unlimited: conversion of passers-by</a></li>
+        <li><a href="https://qsrmedia.com/indonesian/node/514607144" target="_blank" rel="noopener">QSR Media: when UK coffee shops are busiest</a></li>
+      </ul>
+    </div>
+  </details>
+
+  
+  </section>
+
+  <!-- DEALS -->
+  <section data-view="deals" hidden>
+    <div class="view-head"><div class="vh-title"><h1>Compare deals</h1></div><p>Put two ways of paying for a day side by side. Change any term in a column and the results update next to the others.</p></div>
+    <h2 class="sec-h"><span class="sec-n">1</span>Two deals side by side<small>Change any term: both results update together</small></h2>
+    <div id="d-cmp"></div>
+    <h2 class="sec-h"><span class="sec-n">2</span>All deals, ranked by what ILC keeps<small>Tick two to compare</small></h2>
+    <div class="card"><div class="deal-list" id="d-list"></div></div>
+  </section>
+
+  <!-- STAFF -->
+  <section data-view="assist" hidden>
+    <div class="ai-head2"><h1 id="ai-greet" class="ai-title"></h1></div>
+    <h2 class="sec-h"><span class="sec-n"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.6L19.5 9.5l-5.7 1.9L12 17l-1.8-5.6L4.5 9.5l5.7-1.9z"/></svg></span>Today’s briefing<small>Worked out from the live model</small></h2>
+    <div class="ai-ins" id="ai-ins"></div>
+    <h2 class="sec-h"><span class="sec-n"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.6L19.5 9.5l-5.7 1.9L12 17l-1.8-5.6L4.5 9.5l5.7-1.9z"/></svg></span>Workspace<small>Pick what you need: everything fills in from the model</small></h2>
+    <div class="ai-work"><nav class="ai-tools" id="ai-tools" aria-label="Assistant tools"></nav><div class="ai-panel"><div class="ai-panel-h" id="ai-panel-h"></div><div id="as-body"></div></div></div>
+    <div class="as-print" id="as-print" aria-hidden="true"></div>
+  </section>
+
+  <section data-view="staff" hidden>
+    <div class="view-head"><div class="vh-title"><h1>Staff and placements</h1></div><p>What an hour of work really costs once holiday pay, National Insurance and pension are added, and what placing a Deaf barista with a host earns.</p></div>
+    <h2 class="sec-h"><span class="sec-n">1</span>What staff cost<small>Per hour worked, from the financial model</small></h2>
+    <div class="tiles4" id="s-teams"></div>
+    <h2 class="sec-h"><span class="sec-n">2</span>Pay settings, and where an hour’s cost goes</h2>
+    <div class="grid-2"><div class="card" id="s-form"></div><div class="card" id="s-out"></div></div>
+    <h2 class="sec-h"><span class="sec-n">3</span>Placing a Deaf barista with a host</h2>
+    <div class="grid-2"><div class="hero" id="p-hero"></div><div class="card" id="p-form"></div></div>
+  </section>
+
+  <!-- START-UP -->
+  <section data-view="startup" hidden>
+    <div class="view-head"><div class="vh-title"><h1>Start-up money</h1></div><p>What it costs to start trading with each way of getting a coffee machine, and the order to raise the money in, cheapest first.</p></div>
+    <h2 class="sec-h"><span class="sec-n">1</span>Choose how to get a coffee machine</h2>
+    <div class="routes" id="u-routes"></div>
+    <h2 class="sec-h"><span class="sec-n">2</span>What it costs, and how to raise it</h2>
+    <div class="deal-grid">
+      <div class="stack"><div class="hero" id="u-hero"></div><div class="card"><div class="card-h"><h2>Where it goes</h2></div><div id="u-bars"></div><div class="fields2" id="u-form" style="margin-top:14px"></div></div></div>
+      <div class="card"><div class="card-h"><h2>How to raise it, cheapest first</h2><button type="button" class="btn" id="u-copy">Copy funding summary</button></div><div id="u-ladder"></div></div>
+    </div>
+    <h2 class="sec-h"><span class="sec-n">3</span>Change the costs<small>Saved in the financial model: the Financial model page shows the same values</small></h2>
+    <div class="card" id="u-edit"></div>
+  </section>
+
+  <!-- GUIDE -->
+  <section data-view="inputs" hidden>
+    <div class="view-head"><div class="vh-title"><h1>Financial model</h1></div><p>Every assumption in the financial model, by subject. Change a value and the whole model recalculates, so every page updates.</p></div>
+    <div class="mi-top">
+      <div class="mi-live" id="mi-live"></div>
+      <input type="search" id="mi-q" placeholder="Search all inputs, e.g. wage, milk, transport" aria-label="Search all inputs">
+      <button type="button" class="btn" id="mi-chg" aria-pressed="false">Changes <span class="mi-badge" id="mi-chg-n">0</span></button>
+      <button type="button" class="btn primary" id="mi-xls">Download financial model (Excel)</button><label class="btn" id="mi-restore-l">Restore from a saved Excel model<input type="file" id="mi-restore" accept=".xlsx" hidden></label><button type="button" class="btn" id="mi-reset">Reset all changes</button>
+    </div>
+    <div class="mi-layout">
+      <nav class="mi-nav" id="mi-nav" aria-label="Subjects"></nav>
+      <div class="mi-main" id="mi-main"></div>
+    </div>
+  </section>
+
+  <section data-view="guide" hidden>
+    <div class="view-head"><div class="vh-title"><span class="vh-ico"><svg class="ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg></span><h1>How it works</h1></div><p>The rules behind the numbers, and where they come from.</p></div>
+    <div class="panel"><ul class="rules">
+      <li><b>Never quote below the price floor.</b> The floor is what a booking costs ILC: staff for set-up, service and pack-down, coffee, milk and cups, travel and any add-on costs.</li>
+      <li><b>Every booking has one Deaf and one hearing team member.</b> Most bookings use a Deaf barista with a paid student helper; large events and brand days use two baristas.</li>
+      <li><b>Everyone is paid at least the London Living Wage</b> (£15.45 an hour), which LSE requires on its sites. A barista costs about £19.81 an hour once holiday pay, National Insurance and pension are added.</li>
+      <li><b>Selling days need a host or sponsor to pay something.</b> On sales alone the cart needs about 25 coffees an hour to pay its two staff, and only the busiest lunchtime hour gets there.</li>
+      <li><b>LSE buying rules:</b> one supplier can be used until total orders pass £8,000; above that LSE asks for three quotes. LSE pays 30 days after the invoice and cannot pay deposits.</li>
+      <li><b>Prices</b> exclude VAT unless marked. Bookings carry 20% VAT; companies can usually reclaim it, student societies usually cannot.</li>
+      <li><b>Where the numbers come from:</b> footfall counted by the LSE team at the LSE Library plaza (Nov–Dec 2026); prices researched from London caterers and coffee carts; costs from suppliers and UK rules. How many passers-by buy, and how many bookings arrive, are estimates until the cart starts trading.</li>
+      <li><b>What moves the answer most:</b> the number of booked events, fixed costs (insurance, storage, kit) and how many workshops sell. Selling-day prices make little difference.</li>
+      <li><b>Updates:</b> when real sales come in, the team updates these tools at the same address.</li>
+    </ul></div>
+  </section>
+
+  <footer>Made by LSE MG4J2 Group 5 for I Love Coffee, December 2026. Figures exclude VAT unless marked.</footer>
+</div></main>
+</div>
+<div class="tour" id="tour" hidden><div class="tour-spot" id="tour-spot"></div><div class="tour-card" id="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="cmdk" id="cmdk" hidden><div class="cmdk-box" role="dialog" aria-modal="true" aria-label="Search or jump to"><input id="cmdk-in" type="text" placeholder="Search tools and actions" aria-label="Search tools and actions" autocomplete="off"><ul id="cmdk-list" role="listbox"></ul><div class="cmdk-foot"><span>↑↓ to move</span><span>Enter to open</span><span>Esc to close</span></div></div></div>
+</div>
+
+<script type="text/plain" id="app-src">
+const DATA = {{DATA}};
+const BOOK = {{BOOK}};
+const CLOUD_CONFIG = {{CLOUD_CONFIG}};
+const MODEL_XLSX = "{{XLSX_B64}}";
+{{ADAPT}}
+{{ENGINE}}
+let ENG;
+try { ENG = makeEngine(BOOK, HyperFormula); } catch (e) { document.getElementById('boot-msg').textContent = 'The financial model could not start: ' + e.message; throw e; }
+const MODEL = ENG.buildModel(); DATA.presets = ENG.buildPresets(MODEL);
+{{PLANNER_CORE}}
+{{SITE_CORE}}{{APP_JS}}</script>
+<script>{{HF}}</script>
+<script>{{JSZIP}}</script>
+<script>window.__boot0 = performance.now(); requestAnimationFrame(() => setTimeout(() => { const s = document.createElement("script"); s.textContent = document.getElementById("app-src").textContent; document.body.appendChild(s); }, 30));</script>
+</body>
+</html>
