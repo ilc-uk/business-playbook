@@ -1,3 +1,5 @@
+**Start here:** `SPEC.md` describes the whole product; `HANDOFF_PROMPT.md` is a ready-to-paste brief for another AI.
+
 # I Love Coffee · Campus cart planner
 
 An interactive website for I Love Coffee (ILC) to plan its campus coffee cart ("Roaming Roast by ILC") at LSE.
@@ -47,3 +49,33 @@ selling day 11am–3pm with host fee +£178, with no help −£155 (81 coffees) 
 - Footfall is real (9 counted slots, 26 Nov–2 Dec 2026); conversion rates and booking volumes are estimates until the cart trades.
 - Brand assets (logo, colours) come from ILC's own materials; ownership of the repository should be transferred to ILC.
 - No personal data is stored; nothing a visitor changes is saved.
+
+## The site runs the financial model itself
+
+The page contains the whole financial model (every sheet and all 5,140 formulas, `src/data/book.json`) and runs it in the browser with the HyperFormula spreadsheet engine (`src/vendor/`, GPL-3.0 licence, see `HYPERFORMULA-LICENSE.txt`). `src/engine/adapt.js` rewrites the three Excel functions the engine lacks (AVERAGEIFS, AVERAGEIF, RANK) into exact equivalents. `src/engine/engine.js` reads and changes the model's inputs and rebuilds the site's data from live cells after every change. All 5,140 formula cells reproduce Excel's values; the only differences are display text (number formats inside sentences) and the documentation checklist.
+
+**Changing assumptions:** every input can be edited on the **Financial model** page (Cautious, Expected and Optimistic columns; grey values are calculated by the model). The year plan, pay settings and selling-day settings are also saved into the model's inputs. Edits can be downloaded, copied and loaded again as a JSON file.
+
+**Changing the model:** every assumption can be changed in the website on the **Financial model** page, so no spreadsheet upload is needed. Saved changes can be downloaded, copied and loaded again as a small JSON file, which is also a handy way to share a scenario.
+
+**Changing the model's structure** (a new revenue stream, a new tab or rewritten formulas) is the only thing that needs Excel. Edit the spreadsheet, then run:
+
+```
+python3 tools/export_book.py path/to/new_model.xlsx     # writes src/data/book.json
+python3 tools/refresh_data.py                           # writes the reference data used by the tests
+python3 tools/build.py && node tools/test_numbers.js && node tools/test_engine.js
+```
+
+**Download the financial model (Excel):** on Model inputs (Save and load menu) or on Cash flow and statements. The site writes the current inputs and scenario into a copy of the team's workbook (`reference/ILC_Coffee_Cart_Financial_Model_v5.xlsx`, embedded in the page), keeping every sheet, formula and format; Excel recalculates it on opening. The Excel writer (JSZip, MIT licence) is bundled in `src/vendor/`.
+
+## What is linked across the tools
+
+- **Scenario** (Cautious / Expected / Optimistic): applies to every page. Switching scenario resets the year plan, quotes, deals and pay settings to that scenario's values from the financial model (v5).
+- **Every input** (Financial model page, Staff page, Plan the year, selling-day settings) changes the financial model itself, so every page, the year plan, break-even, quotes, deals, staff costs and launch money follow it exactly as the spreadsheet would. A note in the menu counts changed assumptions, with "Reset all".
+- **Your plan on Plan the year**: drives the overview and the LSE 30% supplier check on the Staff page.
+- **Page-only what-ifs**: selling-day hours and assumptions, deal terms, quote options and the start-up route stay on their own page. The year plan uses the model's average hosted day, not one planner setting.
+- **Safety**: `node tools/test_numbers.js` runs 33 checks against the financial model. `node tools/test_engine.js` proves the live engine rebuilds the site data exactly, and that after changing inputs (one at a time, together, and all 153 numeric inputs nudged +10%) the site's year plan equals the spreadsheet's own projection to the penny.
+
+## Automatic checks on GitHub
+
+`.github/workflows/check-the-numbers.yml` runs on every push and pull request: it rebuilds the site and runs both test suites (44 checks). A green tick on the repository means every number still matches the financial model; a red cross shows which check failed.
