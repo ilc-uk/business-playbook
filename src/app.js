@@ -229,7 +229,7 @@ function renderMatrix() {
 init(); render();
 
 
-const C = mk(MODEL);
+const C = mk(MODEL); C.plan = (vol, sc) => ENG.plan(vol, { worst: 0, base: 1, best: 2 }[sc]);  // v7: every plan comes from the live workbook
 const G = { ol: 'base' };
 const GBP0 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
 const GBP2 = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -659,24 +659,37 @@ document.getElementById('u-copy').onclick = async () => {
 function hRender() {
   const sc = G.ol, vol = Y.vol || yDefaults(), p = C.plan(vol, sc), ys = p.yrs, edited = ENG.changes().some(c => Object.values(QID).includes(c.id) && c.i === SCX[sc]);
   const hr = new Date().getHours(); document.getElementById('o-greet').textContent = `Good ${hr < 12 ? 'morning' : hr < 18 ? 'afternoon' : 'evening'}, Gary`;
-  scnCards('o-scn');
+  scnCards('o-scn'); bmCards('o-bm');
   const routeName = C.P('E05', sc) || 'Free-on-loan', u = C.startup(routeName, sc, Math.max(0, MODEL.fundNeedBase - MODEL.launch[1]));
   document.getElementById('o-hero').innerHTML = heroHtml(edited ? 'Your plan: operating profit, Year 1' : 'Operating profit, Year 1', m0(ys[0].profit), `${m0(ys[2].profit)} by Year 3 · ${p.pays ? 'pays for itself every year' : 'makes a loss in at least one year'}`, ys.map(y => y.profit));
   document.getElementById('o-kpis').innerHTML = tileHtml('Revenue, Year 1', m0(ys[0].rev), `${m0(ys[2].rev)} by Year 3`) + tileHtml('Break-even', isFinite(p.breakEven) ? `${Math.round(p.breakEven)} bookings` : 'Not reached', `${vol.bk} planned in Year 1`) +
-    tileHtml('Paid hours for Deaf staff', Math.round(ys[0].deafHours).toLocaleString('en-GB'), `${Math.round(ys[2].deafHours).toLocaleString('en-GB')} by Year 3`) + tileHtml('Money to launch', m0(u.total), routeName === 'Free-on-loan' ? 'coffee machine on loan' : 'coffee machine ' + routeName.toLowerCase());
-  const names = { bk: 'Booked events', hs: 'Hosted selling days', ba: 'Brand activation days', ps: 'Pour & Sign', ss: 'Sign & Sip', em: 'Espresso martini' };
-  const order = ['bk', 'hs', 'ba', 'ps', 'ss', 'em'], cols = ['var(--mix1)', 'var(--mix3)', 'var(--mix2)', 'var(--mix4)', 'var(--mix5)', 'var(--mix6)'];
+    tileHtml('Paid hours for Deaf staff', Math.round(ys[0].deafHours).toLocaleString('en-GB'), `${Math.round(ys[2].deafHours).toLocaleString('en-GB')} by Year 3`) + tileHtml('Money to launch', m0(u.total), routeName === 'Free-on-loan' ? 'coffee machine on loan' : 'coffee machine ' + routeName.toLowerCase()) + capTiles(sc);
+  const names = { bk: 'Booked events', pd: 'Campus pitch (Dévorer)', hs: 'Hosted selling days', ba: 'Brand activation days', ps: 'Pour & Sign', ss: 'Sign & Sip', em: 'Espresso martini' };
+  const order = ['bk', 'pd', 'hs', 'ba', 'ps', 'ss', 'em'], cols = ['var(--mix1)', '#5B8C7A', 'var(--mix3)', 'var(--mix2)', 'var(--mix4)', 'var(--mix5)', 'var(--mix6)'];
   const W = 640, H = 240, base = 205, mx = Math.max(1, ...ys.map(y => y.rev));
   let g = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenue by stream for Years 1 to 3"><line x1="30" x2="${W - 30}" y1="${base}" y2="${base}" stroke="var(--line)"/>`;
   ys.forEach((y, n) => { const x = 80 + n * 190; let top = base;
-    order.forEach((k, j) => { const h = y.byStream[k] / mx * 175; top -= h; g += `<rect x="${x}" y="${top.toFixed(1)}" width="96" height="${h.toFixed(1)}" fill="${cols[j]}"><title>${names[k]}: ${m0(y.byStream[k])}</title></rect>`; });
+    order.forEach((k, j) => { const h = (y.byStream[k] || 0) / mx * 175; top -= h; g += `<rect x="${x}" y="${top.toFixed(1)}" width="96" height="${h.toFixed(1)}" fill="${cols[j]}"><title>${names[k]}: ${m0(y.byStream[k])}</title></rect>`; });
     g += `<text class="val" x="${x + 48}" y="${(top - 8).toFixed(1)}" text-anchor="middle">${m0(y.rev)}</text><text x="${x + 48}" y="${base + 20}" text-anchor="middle">Year ${n + 1}</text>`; });
   document.getElementById('o-chart').innerHTML = g + '</svg>';
   document.getElementById('o-legend').innerHTML = order.map((k, j) => `<span><i style="background:${cols[j]}"></i>${names[k]}</span>`).join('');
 }
 function yDefaults_for(sc) { return { bk: C.P('Q01', sc), ba: C.P('Q02', sc), hs: C.P('Q03', sc), ss: C.P('Q04', sc), ps: C.P('Q05', sc), em: C.P('Q06', sc), g2: C.P('Q07', sc), g3: C.P('Q08', sc) }; }
 
-const SCN = { worst: ['Cautious', 'Fewer bookings and sales, higher costs'], base: ['Expected', 'The team’s central plan'], best: ['Optimistic', 'More bookings and sales, lower costs'] };
+const SCN = { worst: ['Cautious', 'Half the customers at most; same prices and costs'], base: ['Expected', 'The team’s central plan'], best: ['Optimistic', 'Up to 1.5× the customers; same prices and costs'] };
+// v7: business model switch (Inputs BM01) and Gary's time (Capacity plan)
+const BMS = { Full: ['Full', 'Every stream: bookings, hosted, brand and summer days, experiences, campus pitch'], Focused: ['Focused', 'Two routes: bookings with tiers and add-ons, plus the Dévorer pitch'] };
+function bmCards(id) {
+  const box = document.getElementById(id); if (!box || !ENG.byId.BM01) return; const cur = ENG.get('BM01', 1) || 'Full';
+  box.innerHTML = Object.keys(BMS).map(k => `<button type="button" class="scard ${k === cur ? 'on' : ''}" data-bm="${k}" aria-pressed="${k === cur}"><span class="sc-top"><b>${BMS[k][0]} model</b>${k === cur ? '<span class="chip3 g">In use</span>' : ''}</span><span class="sub">${BMS[k][1]}</span></button>`).join('');
+  box.querySelectorAll('[data-bm]').forEach(b => b.onclick = () => { const k = b.dataset.bm; if (k === (ENG.get('BM01', 1) || 'Full')) return; ENG.set('BM01', 1, k); modelChanged(); hRender(); });
+}
+function capTiles(sc) {
+  try { const i = { worst: 0, base: 1, best: 2 }[sc], cp = 'Capacity plan';
+    const [g, av, cart] = ENG.withScenario(i, () => [ENG.cellAt(cp, "Gary's hours needed a week (average)", 3), ENG.cellAt(cp, "Gary's available hours a week for the campus cart", 2), ENG.cellAt(cp, 'Cart use (share of cart days available)', 3)]);
+    return tileHtml('Gary’s hours a week', `${(+g).toFixed(1)} h`, `Year 2 average; he has about ${Math.round(+av)} h`) + tileHtml('Cart use', `${Math.round(+cart * 100)}%`, 'of cart days in Year 2 (one cart)');
+  } catch (e) { return ''; }
+}
 function scnInit() {
   document.querySelectorAll('[data-view]').forEach(sec => {
     if (sec.dataset.view === 'guide' || sec.dataset.view === 'inputs') return;
@@ -754,16 +767,19 @@ document.querySelectorAll('[data-theme-set]').forEach(b => b.onclick = () => set
 document.getElementById('ov-reset').onclick = () => { ENG.resetAll(); modelChanged(); miRender(); toast('Back to the financial model as delivered.'); };
 /* ---------- CASH FLOW AND STATEMENTS (read live from the model) ---------- */
 const M3 = { tab: 'is' };
-const FS_TABS = [['is', 'Income statement', 8, 29], ['bs', 'Balance sheet', 34, 51], ['cf', 'Cash flow statement', 55, 67], ['rt', 'Ratios', 71, 82]];
+const FS_TABS = [['is', 'Income statement', 'Revenue: booked events', 'NET PROFIT', 21], ['bs', 'Balance sheet', 'Cash', 'Check: balance sheet balances', 17], ['cf', 'Cash flow statement', 'Net profit', 'Check: matches the monthly cash flow', 12], ['rt', 'Ratios', 'Break-even: booked events a year', null, 11]];
+const ROWC = {}; function rowOf(sheet, label, exact) { const k = sheet + '|' + label + '|' + !!exact; if (ROWC[k]) return ROWC[k];
+  for (let r = 1; r <= 600; r++) { const x = ENG.cell(sheet, r, 1); if (typeof x === 'string' && (exact ? x.trim() === label : x.trim().startsWith(label))) return (ROWC[k] = r); } return null; }
 const xlDate = s => new Date(Date.UTC(1899, 11, 30) + s * 864e5);
 const monLab = s => typeof s === 'number' ? xlDate(s).toLocaleDateString('en-GB', { month: 'short', year: '2-digit', timeZone: 'UTC' }) : String(s ?? '');
 const niceLab = l => String(l || '').replace(/^([A-Z][A-Z ]*[A-Z])(?=\s|\(|$)/, m => m === 'EBITDA' ? m : m.charAt(0) + m.slice(1).toLowerCase());
 function moneyData() {
   return ENG.withScenario(SCX[G.ol], () => {
     const CF = 'Cash flow (monthly)', FS = 'Financial statements', cols = Array.from({ length: 37 }, (_, j) => 3 + j), c = (s, r, k) => ENG.cell(s, r, k);
-    const out = { months: cols.map(k => c(CF, 6, k)), net: cols.map(k => c(CF, 48, k)), cum: cols.map(k => c(CF, 49, k)),
-      sum: { low: c(CF, 53, 3), need: c(CF, 54, 3), lowMonth: c(CF, 55, 3), back: c(CF, 56, 3), end: c(CF, 57, 3) }, fs: {} };
-    FS_TABS.forEach(([k, , r0, r1]) => { out.fs[k] = []; for (let r = r0; r <= r1; r++) { const lab = c(FS, r, 1); if (lab) out.fs[k].push({ lab: String(lab), vals: [3, 4, 5, 6].map(col => c(FS, r, col)) }); } });
+    const R = l => rowOf(CF, l, true), S = l => rowOf(CF, l, false);
+    const out = { months: cols.map(k => c(CF, R('Month'), k)), net: cols.map(k => c(CF, R('NET CASH FLOW'), k)), cum: cols.map(k => c(CF, R('CUMULATIVE CASH'), k)),
+      sum: { low: c(CF, S('Lowest cumulative cash'), 3), need: c(CF, S('Funding ILC must arrange before launch'), 3), lowMonth: c(CF, S('Month of the lowest point'), 3), back: c(CF, S('First month cumulative cash is back above zero'), 3), end: c(CF, S('Cash at the end of month 36'), 3) }, fs: {} };
+    FS_TABS.forEach(([k, , l0, l1, span]) => { out.fs[k] = []; const r0 = rowOf(FS, l0, false), r1 = (l1 && rowOf(FS, l1, false)) || (r0 + span); if (!r0) return; for (let r = r0; r <= r1; r++) { const lab = c(FS, r, 1); if (lab) out.fs[k].push({ lab: String(lab), vals: [3, 4, 5, 6].map(col => c(FS, r, col)) }); } });
     return out;
   });
 }

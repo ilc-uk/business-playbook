@@ -1,0 +1,25 @@
+# Free Supabase projects pause after 7 days without activity. This sends a tiny read request once a day.
+# It reads the Project URL and the public anon key from index.html; it does nothing until CLOUD_SETUP.md is done.
+name: Keep the database awake
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping the database
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          m = re.search(r'const CLOUD_CONFIG = (\{.*?\});', open('index.html', encoding='utf-8').read())
+          cfg = json.loads(m.group(1)) if m else {}
+          url, key = cfg.get('url', ''), cfg.get('anonKey', '')
+          if not url or not key:
+              print('Online saving is not set up yet: nothing to do.')
+          else:
+              req = urllib.request.Request(url.rstrip('/') + '/rest/v1/planner_state?select=updated_at&limit=1', headers={'apikey': key} if key.startswith('sb_') else {'apikey': key, 'Authorization': 'Bearer ' + key})
+              print('Database answered with status', urllib.request.urlopen(req, timeout=30).status)
+          PY

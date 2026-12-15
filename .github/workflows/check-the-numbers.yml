@@ -1,0 +1,21 @@
+# Runs on every push and pull request: rebuilds the site and runs both test suites.
+# A red cross on GitHub means a change broke a number that must match the financial model.
+name: Check the numbers
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Rebuild the site from src/
+        run: python3 tools/build.py
+      - name: Numbers match the financial model (33 checks)
+        run: node tools/test_numbers.js
+      - name: The live engine equals the spreadsheet (11 checks)
+        run: node tools/test_engine.js
